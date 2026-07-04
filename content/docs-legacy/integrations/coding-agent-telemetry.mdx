@@ -1,0 +1,406 @@
+---
+title: "Coding-Agent Telemetry (Claude Code, Codex, Copilot, Gemini, Cursor)"
+description: "Send OpenTelemetry data from Claude Code, OpenAI Codex CLI, GitHub Copilot CLI, Gemini CLI, and Cursor to AgenticAnts. The real ingest endpoint, Basic auth, the exact content-capture flag for each tool, and what each tool can and cannot export."
+---
+
+# Coding-Agent Telemetry
+
+import { Callout, Steps, Tabs, Cards, Card } from 'nextra/components'
+
+AI coding agents emit OpenTelemetry (OTLP) data that AgenticAnts ingests into
+per-prompt traces — sessions, token counts, models, tool calls — attributed to
+the user and device. **Claude Code**, **OpenAI Codex CLI**, and **GitHub Copilot
+CLI** export OTLP natively; **Gemini CLI** and **Cursor** need an extra hop
+(below).
+
+<Callout type="info">
+  **Content capture is off by default** (except Gemini). Each tool ships usage
+  metadata — counts, models, durations, tool names — out of the box. Prompt and
+  response *content* only flows once you set the per-tool capture flag in the
+  setup below. Leave the flag unset to keep prompts/responses out of the
+  telemetry entirely.
+</Callout>
+
+## How it works
+
+Each tool exports OTLP over HTTP to one ingest endpoint, authenticated with your
+project keys. AgenticAnts detects which tool sent the batch (from the OTel
+`service.name` / instrumentation scope) and parses it into traces.
+
+| | Value |
+|---|---|
+| **Endpoint (base)** | `https://<your-agenticants-host>/api/public/otel` |
+| **Signal paths** | `/v1/traces`, `/v1/logs` (most SDKs append these automatically) |
+| **Protocol** | `http/protobuf` or `http/json` (both accepted) |
+| **Auth** | HTTP **Basic** — your project's public + secret API key |
+
+<Callout type="info">
+  Replace `<your-agenticants-host>` with your platform host (e.g.
+  `api.agenticants.ai`). Get the **public** (`pk-...`) and **secret** (`sk-...`)
+  keys from **Settings → API Keys**.
+</Callout>
+
+### Authentication
+
+The endpoint uses standard HTTP Basic auth. Build the header value from your two
+keys, joined by a colon and Base64-encoded:
+
+```bash
+# pk:sk -> base64
+printf 'pk-...:sk-...' | base64
+# -> cGstLi4uOnNrLS4uLg==
+```
+
+Then send it via the OTLP headers variable (or the TOML `headers` table for
+Codex):
+
+```bash
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic cGstLi4uOnNrLS4uLg=="
+```
+
+<Callout type="warning">
+  The endpoint authenticates **only** via `Authorization: Basic` (it needs the
+  secret key). There are no `X-Shadow-Ai-*` headers — send the Base64 Basic
+  header shown above.
+</Callout>
+
+### Ingest flow
+
+```mermaid
+graph LR
+    CC["Claude Code<br/>env vars"] --> EP
+    CX["Codex CLI<br/>config.toml"] --> EP
+    CP["Copilot CLI<br/>env vars"] --> EP
+    GE["Gemini CLI"] --> COL["Local OTel<br/>Collector (adds auth)"] --> EP
+    CU["Cursor"] --> HK["OTel hook<br/>script"] --> EP
+    EP["OTLP/HTTP + Basic auth<br/>/api/public/otel"] --> IN["AgenticAnts ingest"]
+    IN --> TR["Traces<br/>(1 prompt = 1 trace)"]
+    IN --> SE["Sessions"]
+    IN --> US["Users"]
+```
+
+---
+
+## User attribution
+
+AgenticAnts attributes every trace to a user from the resource attribute
+**`user.id`** (also accepted as `enduser.id` / `user.account_id`). This is the
+one rule that matters across all five tools:
+
+<Callout type="warning">
+  **Set `user.id`, never rely on `user.email`.** AgenticAnts attributes on
+  `user.id` only. A resource-level `user.email` is intentionally **ignored as an
+  override** — a stale value pushed from MDM or a shell profile must never
+  clobber a tool's own native login. Every `OTEL_RESOURCE_ATTRIBUTES` example in
+  this page uses `user.id`.
+</Callout>
+
+The tools differ in whether they self-identify the user. Claude Code and Codex
+stamp their own login on every span/event and AgenticAnts reads it, so a manual
+`user.id` is only an override. GitHub Copilot ships **no readable user**, so
+`user.id` is mandatory for a readable attribution.
+
+| Provider | Native user on the wire? | Auto-attributes? | How to set a readable user |
+|---|---|---|---|
+| **Claude Code** | Yes — stamps `user.email` from your Claude login on every span | **Yes**, automatic | Optional. Set `user.id` in `OTEL_RESOURCE_ATTRIBUTES` only to override (e.g. a shared/service account). |
+| **OpenAI Codex** | Yes — stamps `user.email` + `user.account_id` from your ChatGPT login on every event | **Yes**, automatic | Optional. Set `user.id` in `OTEL_RESOURCE_ATTRIBUTES` to override (Codex forwards the shell var to the OTLP resource). |
+| **GitHub Copilot** | No — only `enduser.pseudo.id`, a salted, **non-reversible** hash (e.g. `f454803c…`) | Only to the opaque hash | **Required.** Set `user.id=<email>` in `OTEL_RESOURCE_ATTRIBUTES` to get a readable user. |
+| **Gemini CLI** | No readable user | No | Set `user.id` on the resource (via the collector or the launching shell). |
+| **Cursor** | Depends on the hook | No | Set `user.id` in the hook's environment. |
+
+<Callout type="info">
+  **Server-side fallback.** The ingestion server has a global
+  `OTEL_CLI_AGENT_FALLBACK_USER` that attributes any otherwise-unattributed
+  CLI-agent trace to one user — handy for single-user / dev setups. It does not
+  replace per-device `user.id` for a real fleet.
+</Callout>
+
+---
+
+## Setup
+
+Set the values for each coding agent you use. On macOS you can set env vars
+session-wide with `launchctl setenv`; otherwise add them to your shell profile.
+For fleet rollout see [Enterprise MDM rollout](/docs/integrations/coding-agent-telemetry-mdm).
+
+<Callout type="warning">
+  **The `OTEL_SERVICE_NAME` leak.** The Claude Code setup exports
+  `OTEL_SERVICE_NAME="claude-code"`. Any other agent launched in the **same
+  shell** inherits it and gets mis-attributed (a Copilot/Codex run shows up as
+  Claude Code). Run each agent in a fresh shell, or pin `OTEL_SERVICE_NAME`
+  explicitly per tool as shown below.
+</Callout>
+
+<Tabs items={['Claude Code', 'GitHub Copilot', 'Codex CLI', 'Gemini CLI', 'Cursor']}>
+
+<Tabs.Tab>
+
+**Claude Code** reads standard `OTEL_*` environment variables. Add these to your
+shell profile (`~/.zshrc` / `~/.bashrc`), or on macOS set them session-wide with
+`launchctl setenv`:
+
+```bash
+export CLAUDE_CODE_ENABLE_TELEMETRY=1
+export CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1     # enables the rich span/trace view
+export OTEL_TRACES_EXPORTER=otlp
+export OTEL_METRICS_EXPORTER=otlp
+export OTEL_LOGS_EXPORTER=otlp
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_EXPORTER_OTLP_ENDPOINT="https://<your-agenticants-host>/api/public/otel"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <base64(pk:sk)>"
+export OTEL_SERVICE_NAME="claude-code"
+export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=production,user.id=<your-email>"
+
+# Content capture (prompt + tool details) — for the full trace view
+export OTEL_LOG_USER_PROMPTS=1                    # user prompt text
+export OTEL_LOG_TOOL_DETAILS=1                    # tool commands / names / input
+export OTEL_LOG_TOOL_CONTENT=1                    # tool input + output (needs tracing)
+export OTEL_LOG_RAW_API_BODIES=1                  # assistant response text
+```
+
+<Callout type="info">
+  Assistant response text arrives **only** via `OTEL_LOG_RAW_API_BODIES`;
+  extended-thinking is always redacted. To capture only usage metadata, drop the
+  four content flags. Restart the terminal / Claude Code session so the variables
+  are picked up.
+</Callout>
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+**GitHub Copilot CLI** uses its own enable switch plus the standard OTLP and
+GenAI content variables:
+
+```bash
+export COPILOT_OTEL_ENABLED=true
+export OTEL_EXPORTER_OTLP_ENDPOINT="https://<your-agenticants-host>/api/public/otel"
+export COPILOT_OTEL_ENDPOINT="https://<your-agenticants-host>/api/public/otel"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <base64(pk:sk)>"
+export OTEL_SERVICE_NAME="github-copilot"        # CRITICAL: override the leaked claude-code
+export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=production,user.id=<your-email>"
+export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true   # full prompt/response/tool content
+```
+
+<Callout type="warning">
+  **JSON-only export.** The Copilot CLI sends OTLP/HTTP as `application/json`
+  only — `OTEL_EXPORTER_OTLP_PROTOCOL` is silently ignored
+  ([copilot-cli#2934](https://github.com/github/copilot-cli/issues/2934)). Our
+  endpoint accepts JSON, so this works as-is. The content flag is the **standard
+  OTel GenAI** variable `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`
+  (not a `COPILOT_*` name). With it on you get
+  `gen_ai.input.messages` / `gen_ai.output.messages` /
+  `gen_ai.tool.call.arguments` / `gen_ai.tool.call.result`.
+</Callout>
+
+<Callout type="warning">
+  **User attribution — Copilot needs `user.id`.** Copilot emits **no readable
+  user**. The only identity field on the wire is `enduser.pseudo.id`, a salted
+  hash (e.g. `f454803c…`) that GitHub makes **non-reversible** — AgenticAnts
+  attributes to that opaque hash by default. This is the key difference from
+  Claude Code and Codex (which auto-attribute from their own login): for a
+  **readable** user on the Users page you **must** set `user.id=<email>` in
+  `OTEL_RESOURCE_ATTRIBUTES` (above). It takes precedence over the hash.
+</Callout>
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+**Codex CLI** does not read `OTEL_*` env vars — configure it in
+`~/.codex/config.toml`. Codex is **logs-only** for our purposes:
+
+```toml
+[otel]
+environment = "production"
+log_user_prompt = true            # user prompt text (singular key in TOML); default false
+metrics_exporter = "none"         # avoid stray metrics calls
+trace_exporter = "none"           # IMPORTANT — see the warning below
+exporter = { otlp-http = { endpoint = "https://<your-agenticants-host>/api/public/otel/v1/logs", protocol = "json", headers = { "Authorization" = "Basic <base64(pk:sk)>" } } }
+```
+
+<Callout type="warning">
+  **Keep `trace_exporter = "none"`.** Codex's OTLP *trace* exporter emits only
+  internal Rust implementation spans (3,000+ spans / dozens of roots in one short
+  session, zero user content) — turning it on floods your trace list with noise.
+  All user-facing Codex signal (prompt, tool args/results, tokens) is in the
+  **logs** exporter, which needs the explicit `/v1/logs` path (Codex does not
+  append it). **Assistant response text is never emitted** by Codex under any
+  setting. `codex.tool_result` emits tool `arguments` + `output`
+  **unconditionally** — shell commands and file contents land in telemetry even
+  when `log_user_prompt = false`.
+</Callout>
+
+Codex **auto-attributes** from your signed-in ChatGPT account — it stamps
+`user.email` + `user.account_id` on every event, which AgenticAnts reads (no
+config needed). To override the attributed user (e.g. a shared service account),
+set `user.id` in `OTEL_RESOURCE_ATTRIBUTES` before launching `codex`. Codex
+forwards `OTEL_RESOURCE_ATTRIBUTES` from the shell onto the OTLP resource even
+though its transport is configured in `~/.codex/config.toml`:
+
+```bash
+export OTEL_RESOURCE_ATTRIBUTES="user.id=<your-email>"
+```
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+**Gemini CLI — advanced (via a collector).** Gemini CLI has **no way to attach
+an OTLP auth header**, so it cannot authenticate to our endpoint directly. Run a
+local OTel Collector that forwards to us with the `Authorization: Basic` header
+injected. Configure Gemini in `~/.gemini/settings.json`:
+
+```json
+{
+  "telemetry": {
+    "enabled": true,
+    "target": "local",
+    "otlpEndpoint": "http://localhost:4317",
+    "otlpProtocol": "grpc",
+    "logPrompts": true
+  }
+}
+```
+
+```
+Gemini CLI --(OTLP, no auth)--> collector :4317 --(OTLP/HTTP + Basic header)--> /api/public/otel
+```
+
+<Callout type="info">
+  `logPrompts` defaults to **true** (content is on by default for Gemini). Tool
+  **results** surface only as a `content_length` integer, not text. The
+  collector's job is purely to add the `Authorization: Basic` header our endpoint
+  requires.
+</Callout>
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+**Cursor — advanced (hooks-based).** Cursor has **no native OpenTelemetry
+export**. It exposes a [hooks API](https://docs.cursor.com/) (`afterAgentResponse`,
+`afterAgentThought`, `preToolUse`/`postToolUse`, shell + MCP hooks); a hook
+script does the OTLP export. Register a community hook (e.g.
+`cursor-otel-hook`) in `~/.cursor/hooks.json` and set, in the hook's environment:
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT="https://<your-agenticants-host>/api/public/otel"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <base64(pk:sk)>"
+export OTEL_SERVICE_NAME="cursor"
+```
+
+<Callout type="info">
+  Unlike Gemini, Cursor hooks honor `OTEL_EXPORTER_OTLP_HEADERS`, so no collector
+  is needed. The wire schema is the **hook's**, not a vendor-native `gen_ai.*`
+  one — capture and confirm the shape before relying on the parsed fields.
+</Callout>
+
+</Tabs.Tab>
+
+</Tabs>
+
+---
+
+## What each tool can export
+
+The "[… not exported by …]" text you may see in a trace is **by design** — it
+marks a field the tool's telemetry genuinely does not carry, not an ingestion
+bug. This matrix shows what is achievable once each tool's content flag is on.
+
+| Field | Claude Code | Copilot | Codex | Gemini |
+|---|---|---|---|---|
+| User prompt | ✓ `OTEL_LOG_USER_PROMPTS` | ✓ `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | ✓ `log_user_prompt` | ✓ `logPrompts` (default on) |
+| Assistant text | ✓ via `OTEL_LOG_RAW_API_BODIES` (thinking redacted) | ✓ | ✗ **never emitted** | ✓ |
+| Tool name | ✓ | ✓ | ✓ | ✓ |
+| Tool args | ✓ `OTEL_LOG_TOOL_DETAILS` | ✓ | ✓ (unconditional) | ✓ |
+| Tool result | ✓ `OTEL_LOG_TOOL_CONTENT` | ✓ | ✓ (unconditional) | ◑ length only |
+| Model · tokens · cost | ✓ | ✓ | ✓ | ✓ |
+
+✓ available (flag may be required) · ◑ partial · ✗ not emitted. The only
+permanent placeholders are **Codex assistant text** and **Gemini tool-result
+bodies**.
+
+---
+
+## Environment variable reference
+
+| Tool | Key | Value |
+|------|-----|-------|
+| Claude Code | `CLAUDE_CODE_ENABLE_TELEMETRY` | `1` |
+| Claude Code | `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA` | `1` (enables tracing) |
+| Claude Code | `OTEL_TRACES_EXPORTER` / `OTEL_LOGS_EXPORTER` / `OTEL_METRICS_EXPORTER` | `otlp` |
+| Claude Code | `OTEL_LOG_USER_PROMPTS` / `OTEL_LOG_TOOL_DETAILS` / `OTEL_LOG_TOOL_CONTENT` | `1` (content; unset to redact) |
+| Claude Code | `OTEL_LOG_RAW_API_BODIES` | `1` (assistant response text) |
+| Copilot | `COPILOT_OTEL_ENABLED` | `true` |
+| Copilot | `COPILOT_OTEL_ENDPOINT` | `https://<host>/api/public/otel` |
+| Copilot | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `true` (prompt/response/tool content) |
+| Codex | *(see `~/.codex/config.toml` `[otel]` block; `log_user_prompt = true`, `trace_exporter = "none"`)* | — |
+| All (native) | `OTEL_EXPORTER_OTLP_ENDPOINT` | `https://<host>/api/public/otel` |
+| All (native) | `OTEL_EXPORTER_OTLP_HEADERS` | `Authorization=Basic <base64(pk:sk)>` |
+| All | `OTEL_SERVICE_NAME` | `claude-code` · `github-copilot` · *(Codex: from resource)* · `cursor` |
+| All | `OTEL_RESOURCE_ATTRIBUTES` | `deployment.environment=production,user.id=<email>` |
+
+Use **`user.id`** to attribute a trace to a user on the Users page — that is the
+key AgenticAnts reads (`user.email` is ignored as an override). Claude Code and
+Codex auto-detect the user from their own login, so the attribute is optional
+for them; **GitHub Copilot has no readable user, so `user.id` is required for
+it**. See [User attribution](#user-attribution) for the full per-provider
+breakdown. When the agent sets `host.id=<device-uuid>`, the trace also ties to a
+specific device.
+
+---
+
+## Verify it's working
+
+<Steps>
+
+### Confirm the variables are set
+
+```bash
+env | grep -E "CLAUDE_CODE_ENABLE_TELEMETRY|OTEL_|COPILOT_OTEL"   # shell session
+launchctl getenv OTEL_EXPORTER_OTLP_ENDPOINT                       # macOS session-wide
+cat ~/.codex/config.toml                                           # Codex
+```
+
+### Generate activity
+
+Run a prompt in the tool (ask Claude Code a question, or run a Codex / Copilot
+command that calls a tool).
+
+### Check AgenticAnts
+
+Open AgenticAnts — each prompt appears as its own trace within a minute or two,
+grouped into a session on the **Sessions** tab and attributed on **Users**.
+
+</Steps>
+
+---
+
+## Troubleshooting
+
+### Nothing shows up
+- **Endpoint reachable?** An unauthenticated POST should return `401` (auth
+  required), **not** `404`:
+  ```bash
+  curl -s -o /dev/null -w "%{http_code}\n" -X POST \
+    -H "Content-Type: application/json" --data '{}' \
+    https://<your-agenticants-host>/api/public/otel/v1/logs
+  ```
+  A `404` means the host/path is wrong — the base is `/api/public/otel`.
+- **`401` errors?** Check the Base64 `pk:sk` value and that the keys belong to
+  the right project.
+- **Wrong tool / everything shows as Claude Code?** A stale
+  `OTEL_SERVICE_NAME=claude-code` in the shell. Pin it per tool or use a fresh shell.
+
+### Codex floods the trace list
+Set `trace_exporter = "none"` — the trace exporter is internal-span noise. Keep
+only the logs `exporter` with the `/v1/logs` path.
+
+## Related
+
+<Cards>
+  <Card title="Enterprise MDM rollout" href="/docs/integrations/coding-agent-telemetry-mdm" />
+  <Card title="Integrations overview" href="/docs/integrations" />
+  <Card title="Shadow AI deployment" href="/docs/shadow-ai/deployment" />
+</Cards>

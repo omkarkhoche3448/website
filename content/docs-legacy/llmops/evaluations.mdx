@@ -1,0 +1,74 @@
+---
+title: "LLM-as-a-Judge (Evaluations)"
+description: "Automatically score your AI with LLM-as-a-Judge in AgenticAnts — configure evaluators from templates, choose a judge model, map trace fields to template variables, sample a percentage of traffic, and write results back as scores."
+---
+
+# LLM-as-a-Judge
+
+import { Callout, Steps } from 'nextra/components'
+
+**LLM-as-a-Judge** evaluations automatically score your traces using an LLM as the grader. Set up an evaluator once and it runs continuously over incoming traces, writing a [score](/docs/llmops/scores) (e.g. *accuracy*, *helpfulness*, *toxicity*) you can filter, chart, and alert on.
+
+<Callout type="info">
+  Open it from **LLM-as-a-Judge** in the left nav. You'll need a connected judge model — see [Provider API Keys](/docs/llmops/provider-keys).
+</Callout>
+
+## How it works
+
+```text
+new trace ──► evaluator (template + judge model) ──► score written back to the trace
+```
+
+An **evaluator config** ties together a template, a judge model, what to evaluate, and how often. As traces arrive (subject to your filters and sampling), the judge model grades them and the result is stored as a score.
+
+## Key concepts
+
+| Concept | Meaning |
+|---------|---------|
+| **Evaluator config** | A running evaluation: which template, which model, what to target, and the output score name. |
+| **Template** | The judge prompt + expected output (numeric or categorical). Use a built-in template or create your own. |
+| **Judge model** | The LLM that grades — any connected provider (OpenAI, Anthropic, Bedrock, Vertex, Google). |
+| **Target** | What gets evaluated — the trace, a specific observation type, or a generation. |
+| **Variable mapping** | Maps template variables (e.g. `{{input}}`, `{{output}}`) to fields on the trace/observation. |
+| **Sampling** | The percentage of matching traces to evaluate — control cost and volume. |
+| **Filters** | Limit which traces are evaluated (by environment, tags, user, etc.). |
+
+## Setting up an evaluator
+
+<Steps>
+
+### Choose a template
+
+Pick a built-in template (for example task accuracy, or a RAG metric) or create a custom one with your judge prompt and the score it should output (numeric or categorical).
+
+### Pick the judge model
+
+Select a connected model to act as the grader, and set its parameters.
+
+### Map variables
+
+Map the template's variables to the trace/observation fields they should read — for example `{{input}}` → the trace input, `{{output}}` → the generation output.
+
+### Scope and sample
+
+Add filters (environment, tags, …) to target the right traces, and set a sampling rate. Optionally add a delay so evaluation waits until a trace is complete.
+
+### Run
+
+Save the evaluator. New matching traces are scored automatically; results appear as [scores](/docs/llmops/scores) on each trace and in score charts.
+
+</Steps>
+
+<Callout type="info">
+  **Sampling keeps cost in check.** Evaluating 100% of traffic with a strong judge model can be expensive — start with a sample (e.g. 10–20%), confirm the scores are useful, then scale up.
+</Callout>
+
+## Evaluating offline (experiments)
+
+You can also use evaluators to score [experiment](/docs/llmops/experiments) runs against a [dataset](/docs/llmops/datasets), so you compare prompt/model versions on consistent inputs before shipping.
+
+## Next steps
+
+- [Scores](/docs/llmops/scores) — where evaluation results land.
+- [Experiments](/docs/llmops/experiments) — offline evaluation against datasets.
+- [Human Annotation](/docs/llmops/annotation) — calibrate judges against human labels.

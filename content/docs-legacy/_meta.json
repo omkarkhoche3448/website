@@ -1,0 +1,12 @@
+{
+  "index": "Overview",
+  "getting-started": "Getting Started",
+  "core-concepts": "Core Concepts",
+  "llmops": "LLMOps Framework",
+  "integrations": "Integrations",
+  "aigovernance": "AI Governance",
+  "shadow-ai": "Shadow AI",
+  "api-reference": "API Reference",
+  "guides": "Guides & Tutorials",
+  "batch-inference": "Batch Inference"
+}

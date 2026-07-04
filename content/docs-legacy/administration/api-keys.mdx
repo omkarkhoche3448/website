@@ -1,0 +1,50 @@
+---
+title: "API Keys"
+description: "Create and manage project API keys in AgenticAnts — the public and secret keys your SDKs, OpenTelemetry exporters, and REST API calls use to authenticate and send data to a project."
+---
+
+# API Keys
+
+import { Callout, Steps } from 'nextra/components'
+
+**Project API keys** authenticate your applications, SDKs, and OpenTelemetry exporters when they send data to — or read data from — a project. Each project has its own keys.
+
+<Callout type="info">
+  Manage them under **Project Settings → API Keys**. These are distinct from [Provider API Keys](/docs/llmops/provider-keys) (which let the platform call LLM providers) and from Shadow AI keys.
+</Callout>
+
+## Public and secret keys
+
+A project API key has two parts:
+
+| Key | Use |
+|-----|-----|
+| **Public key** | Identifies the project. Used together with the secret key by SDKs/exporters. |
+| **Secret key** | The credential. Shown in full only once at creation — store it securely. |
+
+## Creating a key
+
+<Steps>
+
+### Generate
+
+In **Project Settings → API Keys**, create a key pair. Copy the secret immediately — it isn't shown again.
+
+### Configure your client
+
+Set the keys in your SDK or OTLP exporter (see [Sending Data In](/docs/observability/ingestion)).
+
+### Rotate or revoke
+
+Create a new key pair to rotate, and delete old keys to revoke access. Use separate keys per environment or service so you can revoke one without disrupting the rest.
+
+</Steps>
+
+<Callout type="warning">
+  Treat the **secret key** like a password — never commit it to source control or expose it in client-side code. Rotate periodically and revoke any key you suspect is leaked.
+</Callout>
+
+## Next steps
+
+- [Sending Data In](/docs/observability/ingestion) — use keys to ingest traces.
+- [API Reference](/docs/api-reference) — authenticate REST calls.

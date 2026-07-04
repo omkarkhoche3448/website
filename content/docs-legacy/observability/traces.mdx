@@ -1,0 +1,75 @@
+---
+title: "Traces & Observations"
+description: "Explore, filter, and debug AI traces in AgenticAnts — browse the trace table, drill into the nested observation tree (spans, generations, events), inspect inputs/outputs, view timeline and cost, add scores and comments, and export."
+---
+
+# Traces & Observations
+
+import { Callout, Steps } from 'nextra/components'
+
+The **Traces** view is your primary debugging surface — every request your app makes, with full inputs, outputs, timing, cost, and the nested steps that produced the result.
+
+<Callout type="info">
+  Open it from **Tracing** in the left nav. To get traces flowing first, see [Sending Data In](/docs/observability/ingestion).
+</Callout>
+
+## The trace table
+
+The table lists traces newest-first. Columns include name, timestamp, user, session, latency, total cost, token usage, tags, and any scores. You can:
+
+- **Search** by trace ID, name, user ID, or tags.
+- **Filter** by timestamp, latency, cost, scores, user, session, tags, level, and environment.
+- **Sort** and customize columns (visibility is remembered per project).
+- **Select rows** for batch actions (export, delete).
+
+## The observation tree
+
+Open a trace to see its **observation tree** — the nested steps that make up the request:
+
+| Observation kind | Represents |
+|------------------|------------|
+| **Span** | A unit of work — a function, retrieval step, or tool call |
+| **Generation** | An LLM call, with model, prompt, completion, token counts, cost, and parameters |
+| **Event** | A point-in-time log line |
+
+Each observation has a **level** (Debug / Default / Warning / Error) so you can filter noise and jump straight to errors. Select any node to inspect its input, output, metadata, and timing.
+
+## Detail views
+
+A trace offers several views:
+
+- **Details** — the observation tree with full input/output inspection.
+- **Timeline** — observations laid out chronologically, so you can see what ran when and where time went.
+- **Graph** — for agent workflows, a node-graph of the execution (see [Agent Graphs](/docs/observability/trace-graphs)).
+
+## Working with a trace
+
+<Steps>
+
+### Inspect
+
+Walk the observation tree, open the slow or failing step, and read its input/output and metadata.
+
+### Annotate
+
+Add **scores** (manual annotation) and **comments** to a trace or observation to capture quality judgments and notes for your team. See [Scores](/docs/llmops/scores).
+
+### Organize
+
+**Tag** traces, **bookmark/star** important ones, and optionally **publish** a trace to share a read-only view.
+
+### Export
+
+Export a trace (and its observations) as JSON, or batch-export from the table.
+
+</Steps>
+
+<Callout type="warning">
+  Trace inputs and outputs can contain sensitive data. Govern access with [Roles & Access](/docs/aigovernance/rbac), and use [AI Guardrails](/docs/aigovernance/guardrails) to detect PII/PCI/PHI in your traffic.
+</Callout>
+
+## Next steps
+
+- [Sessions](/docs/observability/sessions) — group traces into conversations.
+- [Agent Graphs](/docs/observability/trace-graphs) — visualize agent execution.
+- [Scores](/docs/llmops/scores) — measure trace quality.

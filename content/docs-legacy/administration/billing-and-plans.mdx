@@ -1,0 +1,36 @@
+---
+title: "Billing & Plans"
+description: "Manage your AgenticAnts subscription — view your plan, track usage-based consumption, upgrade, and handle billing at the organization level through the Stripe-backed billing settings."
+---
+
+# Billing & Plans
+
+import { Callout } from 'nextra/components'
+
+Billing is managed at the **organization** level. Your plan determines feature entitlements and usage limits, and usage is metered as you ingest data.
+
+<Callout type="info">
+  Manage billing under **Organization Settings → Billing**. Requires the **Owner** role. Billing is handled securely through Stripe.
+</Callout>
+
+## Plans and usage
+
+- **Plan** — your subscription tier, which sets feature entitlements and limits (for example, data retention/lookback windows and access to enterprise features).
+- **Usage-based metering** — consumption (such as ingested observations) is metered and reflected in billing.
+- **Upgrade** — move to a higher tier from the billing settings to lift limits or unlock features.
+
+## Managing billing
+
+1. Go to **Organization Settings → Billing**.
+2. Review your current plan and usage.
+3. **Upgrade** or change your plan through the Stripe-hosted checkout.
+4. Manage payment details and invoices via the billing portal.
+
+<Callout type="info">
+  Some features in this documentation are **enterprise** capabilities gated by your plan. If a feature isn't visible, check your plan or contact your account team.
+</Callout>
+
+## Next steps
+
+- [Organizations & Projects](/docs/administration/organizations-projects) — what billing applies to.
+- [Core Concepts: Credits](/docs/core-concepts/credits) — how consumption is counted.

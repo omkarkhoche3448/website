@@ -1,0 +1,33 @@
+---
+title: "PagerDuty Integration"
+description: "Connect PagerDuty to AgenticAnts to page your on-call team automatically — raise incidents from automations and route high-severity AI violations and governance drift to the right service."
+---
+
+# PagerDuty Integration
+
+import { Callout } from 'nextra/components'
+
+Connect **PagerDuty** so the platform can page your on-call team when something important happens — a high-severity [AI violation](/docs/aigovernance/violations), governance drift, or any event you've configured an [automation](/docs/dashboards-automation/automations) for.
+
+<Callout type="info">
+  Enterprise feature. Connect it from your project settings, then select it as an action in automations and detection alerting.
+</Callout>
+
+## What it's used for
+
+- **Automations** — raise a PagerDuty incident when an [automation](/docs/dashboards-automation/automations) fires (e.g. a production prompt changes).
+- **AI Violations alerting** — route high-severity PII/PCI/PHI/safety detections to a PagerDuty service from your [AI Guardrails](/docs/aigovernance/guardrails) configuration.
+- **Governance drift** — escalate [drift alerts](/docs/aigovernance/compliance/drift-alerts) to on-call.
+
+## Connecting
+
+1. In PagerDuty, identify (or create) the **service** you want incidents raised against.
+2. In AgenticAnts project settings, add the PagerDuty integration with the required credentials/integration key.
+3. Select PagerDuty as the action when configuring an [automation](/docs/dashboards-automation/automations) or detection alerting.
+
+Incidents can be raised and, where applicable, auto-resolved when the condition clears.
+
+## Next steps
+
+- [Automations & Webhooks](/docs/dashboards-automation/automations) — trigger PagerDuty on events.
+- [AI Guardrails](/docs/aigovernance/guardrails) — route detections to PagerDuty.

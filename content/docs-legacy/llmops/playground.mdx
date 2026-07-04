@@ -1,0 +1,56 @@
+---
+title: "Playground"
+description: "Test and iterate on prompts interactively in the AgenticAnts Playground — multi-window side-by-side comparison, model and parameter selection, structured-output schemas, tool definitions, and one-click save back to your prompt library."
+---
+
+# Playground
+
+import { Callout, Steps } from 'nextra/components'
+
+The **Playground** is an interactive sandbox for writing and testing prompts against live models. Compare prompts, models, and parameters side by side, then save the winning configuration straight into your [prompt library](/docs/llmops/prompts).
+
+<Callout type="info">
+  Open it from **Playground** in the left nav. To call models you first connect provider credentials — see [Provider API Keys](/docs/llmops/provider-keys).
+</Callout>
+
+## What you can do
+
+- **Compose a prompt** — system + user messages with `{{variable}}` placeholders.
+- **Pick a model and parameters** — provider, model, temperature, max tokens, top-p, etc.
+- **Run and inspect** — see the output with token counts and latency.
+- **Compare side by side** — open multiple windows to test different prompts, models, or settings at once; run them all together.
+- **Structured output** — attach a JSON [schema](/docs/llmops/schemas-and-tools) to constrain the model's response shape.
+- **Tools** — include [tool definitions](/docs/llmops/schemas-and-tools) so the model can produce tool calls.
+- **Save to Prompts** — export a window's configuration as a new prompt (or version).
+
+## Multi-window comparison
+
+The Playground supports multiple windows so you can run an A/B (or A/B/C…) comparison in one place — e.g. the same prompt on two models, or two prompt variants on the same model. Run them simultaneously and compare outputs, latency, and tokens directly. Window layouts persist across sessions.
+
+## A typical loop
+
+<Steps>
+
+### Draft
+
+Write your prompt and choose a model and parameters.
+
+### Compare
+
+Duplicate the window, change one thing (model, temperature, or wording), and run both to compare.
+
+### Constrain (optional)
+
+Add a structured-output schema or tools if your app needs them.
+
+### Save
+
+Save the best window to the [prompt library](/docs/llmops/prompts), then promote it with a label when ready.
+
+</Steps>
+
+## Next steps
+
+- [Prompt Management](/docs/llmops/prompts) — where saved prompts live and get versioned.
+- [Schemas & Tools](/docs/llmops/schemas-and-tools) — define structured outputs and tools.
+- [Provider API Keys](/docs/llmops/provider-keys) — connect the models the Playground calls.

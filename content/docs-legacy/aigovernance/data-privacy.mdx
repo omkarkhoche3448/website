@@ -1,0 +1,48 @@
+# AI Governance - Data Privacy
+
+Protect user data with encryption, data residency, and privacy controls. Part of comprehensive AI Governance management.
+
+## Data Encryption
+
+```typescript
+await ants.secops.configureEncryption({
+  atRest: {
+    algorithm: 'AES-256-GCM',
+    keyRotation: '90_days'
+  },
+  inTransit: {
+    protocol: 'TLS 1.3'
+  }
+})
+```
+
+## Data Residency
+
+Configure where data is stored:
+
+```python
+ants.secops.configure_residency({
+    'region': 'eu-west-1',
+    'compliance': ['GDPR'],
+    'no_cross_border': True
+})
+```
+
+## Data Retention
+
+Automatic data deletion based on policies:
+
+```typescript
+await ants.secops.configureRetention({
+  traces: '90_days',
+  logs: '7_years',
+  pii: '30_days'
+})
+```
+
+## Next Steps
+
+- [PII Detection](/docs/aigovernance/pii-detection)
+- [Compliance](/docs/aigovernance/compliance)
+
+

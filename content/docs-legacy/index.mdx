@@ -1,0 +1,138 @@
+---
+title: "AI Governance, Observability & Shadow AI Platform | ANTS Platform"
+description: "Enterprise AI governance, AI observability, Shadow AI discovery, AI security, guardrails, compliance monitoring, token tracking, and AI cost optimization for AI agents and LLM workflows."
+---
+
+# ANTS Platform Docs
+
+Welcome to the **ANTS Platform Documentation** - your comprehensive guide to building, deploying, and managing AI agents at scale.
+
+<div style={{
+  marginTop: '1.5rem',
+  marginBottom: '1.5rem',
+  padding: '1rem 1.5rem',
+  backgroundColor: 'rgba(59, 130, 246, 0.1)',
+  border: '2px solid rgb(59, 130, 246)',
+  borderRadius: '0.5rem',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.75rem'
+}}>
+  <span style={{ fontSize: '1.5rem' }}>🎥</span>
+  <span>
+    Want to learn more? <a href="https://www.youtube.com/watch?v=ovtvP6tyxqA" target="_blank" rel="noopener noreferrer" style={{ fontWeight: '600', color: 'rgb(59, 130, 246)', textDecoration: 'underline' }}>Watch Managing 1 Billion AI Agents - The New Era of AI Governance, AI Cost & AI Resilient</a>
+  </span>
+</div>
+
+## What is ANTS Platform?
+
+ANTS Platform is a comprehensive AI Governance Platform (AIGP) delivering agentic observability (LLMOps) for the enterprise agentic workforce, with built-in security and regulatory compliance. A built-in Discovery & Visibility Platform inventories agents, models, tools, services, and data lineages, while LLMOps serves as the foundation — powering AI Governance with integrated AI Cost and AI Resilient capabilities to give you complete control over your agentic workforce.
+
+import { Cards, Card } from 'nextra/components'
+
+<Cards>
+  <Card title="Getting Started" href="/docs/getting-started/quick-start">
+    Quick start guide to set up your first AI agent monitoring in under 5 minutes.
+  </Card>
+
+  <Card title="LLMOps Framework" href="/docs/llmops">
+    Comprehensive guide to Large Language Model Operations and best practices.
+  </Card>
+
+  <Card title="Integrations" href="/docs/integrations">
+    Connect with LangChain, LlamaIndex, AutoGen, and 15+ other frameworks.
+  </Card>
+
+  <Card title="API Reference" href="/docs/api-reference">
+    Complete REST API documentation with examples and code samples.
+  </Card>
+</Cards>
+
+## Ants Platform Overview
+
+![ANTS Platform Architecture](/ants-platform-architecture.png)
+
+#### LLMOps Framework
+
+Built on a robust LLMOps foundation, the Ants Platform enables the rapid development and deployment of advanced AI use cases through three core capabilities:
+
+##### Observability in LLM Applications
+
+Observability is essential for understanding and debugging LLM applications. Unlike traditional software, LLM applications involve complex, non-deterministic interactions that can be challenging to monitor and debug. ANTS Platform provides comprehensive tracing capabilities that help you understand exactly what's happening in your application.
+
+- Traces include all LLM and non-LLM calls, including retrieval, embedding, API calls, and more.
+- Support for tracking multi-turn conversations as sessions and user tracking.
+- Capture traces via our native SDKs for Python/JS, 50+ library/framework integrations, OpenTelemetry, or via an LLM Gateway such as LiteLLM.
+- Based on OpenTelemetry to increase compatibility and reduce vendor lock-in.
+
+![Observability in LLM Applications](/observability.gif)
+
+##### Prompt Management
+
+Prompt Management is critical in building effective LLM applications. ANTS Platform provides tools to help you manage, version, and optimize your prompts throughout the development lifecycle.
+
+- Manage, version, and optimize your prompts throughout the development lifecycle
+- Test prompts interactively in the LLM Playground
+- Run Experiments against datasets to test new prompt versions directly within Ants Platform
+
+![Prompt Management](/prompt-management.gif)
+
+##### Evaluation
+
+Evaluation is crucial for ensuring the quality and reliability of your LLM applications. ANTS Platform provides flexible evaluation tools that adapt to your specific needs, whether you're testing in development or monitoring production performance.
+
+- Get started with different evaluation methods: LLM-as-a-judge, user feedback, manual labeling, or custom
+- Identify issues early by running evaluations on production traces
+- Create and manage Datasets for systematic testing in development that ensure your application performs reliably across different scenarios
+- Run Experiments to systematically test your LLM application
+
+[Explore the complete LLMOps Framework →](/docs/llmops)
+
+#### AI Governance
+
+AI Governance is the central pillar of AIGP, providing end-to-end governance, compliance, and risk management for enterprise AI systems. It ensures every AI agent, model, and workflow operates within policy, regulatory, and ethical boundaries — with continuous drift detection, automated evidence collection, and audit-ready compliance reporting.
+
+- **AI Policies** — Define and enforce policies for data classification, model approval, token quotas, and output guardrails across all agents
+- **AI Compliance & Evidence Collection** — Generate comprehensive BOM reports for EU AI Act, CA AI Act, NIST AI RMF, ISO/IEC 42001, detailing every agent's lifecycle including creation date, ownership, data access scope, transaction volumes, activity status, and open CVEs
+- **Active Drift Detection** — Continuously monitor agents for behavioral, policy, performance, and data drift with automated quarantine and kill switch controls
+- **PII Detection & Protection** — Automatically detect and redact sensitive data in inputs, outputs, and training data
+- **Incident Response** — Automated escalation workflows integrated with ServiceNow and PagerDuty
+
+AI Governance also encompasses **AI Cost** and **AI Resilient** as integral sub-sections:
+
+- **[AI Cost](/docs/aigovernance/aicost)** — Financial visibility, token monitoring, budget management, and ROI analytics
+- **[AI Resilient](/docs/aigovernance/airesilient)** — Performance monitoring, SLO management, and availability tracking
+
+[Learn more about AI Governance →](/docs/aigovernance)
+
+## Popular Integrations
+
+ANTS Platform integrates seamlessly with your existing AI stack:
+
+**Available Now:**
+- **SDKs**: JavaScript/TypeScript, Python, OpenTelemetry
+- **AI Frameworks**: CrewAI
+- **DevOps Tools**: JIRA, Slack, Linear
+- **Incident Response**: ServiceNow, PagerDuty
+
+**Coming Soon:**
+- **AI Frameworks**: LangChain, LlamaIndex, Semantic Kernel, AutoGen, Haystack
+- **No-Code Tools**: Flowise, Langflow, Dify.AI, n8n, LobeChat
+- **AI Gateways**: OpenRouter, LiteLLM Proxy
+
+[View all integrations →](/docs/integrations)
+
+## Support & Community
+
+- **Documentation**: You're here! Browse the docs for detailed guides.
+- **Discord Community**: [Join our Discord](https://discord.gg/buKTxBPF) for support and discussions.
+- **GitHub**: [Report issues](https://github.com/ants-platform) and contribute.
+- **Email Support**: [sales@agenticants.ai](mailto:sales@agenticants.ai) for enterprise support.
+
+## What's Next?
+
+<div style={{ marginTop: '2rem' }}>
+  [
+    Get Started →
+  ](/docs/getting-started/quick-start)
+</div>

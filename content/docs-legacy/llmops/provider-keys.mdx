@@ -1,0 +1,52 @@
+---
+title: "Provider API Keys"
+description: "Connect LLM providers to AgenticAnts — store credentials for OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, Google AI Studio, and Azure OpenAI so the Playground and LLM-as-a-Judge evaluators can call models. Keys are encrypted at rest."
+---
+
+# Provider API Keys
+
+import { Callout, Steps } from 'nextra/components'
+
+To call models from the [Playground](/docs/llmops/playground) and run [LLM-as-a-Judge](/docs/llmops/evaluations) evaluators, connect your LLM provider credentials. These are stored per project and encrypted at rest.
+
+<Callout type="info">
+  Manage provider connections under **Settings → LLM Connections** (provider API keys). They power the Playground and evaluators — not trace ingestion, which uses your [project API keys](/docs/administration/api-keys).
+</Callout>
+
+## Supported providers
+
+| Provider | Notes |
+|----------|-------|
+| **OpenAI** | API key; optional custom base URL |
+| **Anthropic** | API key |
+| **AWS Bedrock** | Access key + secret; region |
+| **Google Vertex AI** | Service account; project & region |
+| **Google AI Studio** | API key |
+| **Azure OpenAI** | API key + endpoint/base URL |
+
+## Connecting a provider
+
+<Steps>
+
+### Add a connection
+
+In **Settings → LLM Connections**, choose a provider and enter its credentials (and any required config — region for Bedrock, project/region for Vertex, endpoint for Azure).
+
+### Add custom models (optional)
+
+If you use models beyond the provider's defaults (e.g. a fine-tuned or newly released model), add their identifiers so they appear in model pickers.
+
+### Use it
+
+The connection now appears as a model option in the [Playground](/docs/llmops/playground) and as a selectable judge model for [evaluations](/docs/llmops/evaluations).
+
+</Steps>
+
+<Callout type="warning">
+  Credentials are **encrypted at rest** and never returned in full after saving. Use least-privilege keys, and rotate them per your security policy. Restrict who can manage connections via [Roles & Access](/docs/aigovernance/rbac).
+</Callout>
+
+## Next steps
+
+- [Playground](/docs/llmops/playground) — test prompts against your connected models.
+- [LLM-as-a-Judge](/docs/llmops/evaluations) — pick a connected model as the grader.

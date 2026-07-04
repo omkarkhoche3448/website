@@ -1,0 +1,39 @@
+---
+title: "Schemas & Tools"
+description: "Define reusable structured-output JSON schemas and tool/function definitions in AgenticAnts, and use them across the Playground and evaluations to constrain model output and simulate tool calling."
+---
+
+# Schemas & Tools
+
+import { Callout } from 'nextra/components'
+
+AgenticAnts lets you save reusable **structured-output schemas** and **tool definitions** at the project level, then apply them in the [Playground](/docs/llmops/playground) (and evaluations) — so you can test the exact structured-output and tool-calling behavior your application relies on.
+
+<Callout type="info">
+  Schemas and tools are created and managed inline from the Playground, and stored in a project-level library for reuse.
+</Callout>
+
+## LLM schemas (structured output)
+
+An **LLM schema** is a named JSON Schema that constrains a model's response to a defined shape (objects, arrays, required fields, enums). Use it when your app needs reliable, parseable output rather than free text.
+
+- Give the schema a **name** and **description**, and define the JSON Schema.
+- Apply it in the Playground's **Structured Output** section to force responses to match.
+- Reuse the same schema across windows and evaluators.
+
+## LLM tools (function definitions)
+
+An **LLM tool** is a named function definition — a name, description, and a JSON Schema for its parameters — that you can expose to a model so it produces **tool calls**.
+
+- Define the tool's **name**, **description**, and **parameters schema**.
+- Include it in a Playground window so the model can call it (the Playground records the tool call; it doesn't execute your function).
+- Reuse tools across windows and evaluators.
+
+<Callout type="info">
+  Tools in the Playground let you test *whether and how* a model decides to call your functions and what arguments it produces — useful for validating tool-using agents before wiring up real execution.
+</Callout>
+
+## Next steps
+
+- [Playground](/docs/llmops/playground) — where schemas and tools are applied.
+- [Prompt Management](/docs/llmops/prompts) — save prompts that use them.

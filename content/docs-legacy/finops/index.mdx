@@ -1,0 +1,43 @@
+---
+title: "FinOps for AI — Cost & Latency Management"
+description: "Understand and reduce AI spend with AgenticAnts FinOps — track cost and token usage, monitor latency, analyze cost vs. quality, and get model-swap recommendations from the AI Optimizer that cut cost while preserving quality."
+---
+
+# FinOps
+
+import { Callout, Cards, Card } from 'nextra/components'
+
+**FinOps** turns your [traces](/docs/observability/traces) into financial and performance insight: what your AI costs, where the spend goes, how fast it responds, and how to spend less without sacrificing quality.
+
+<Callout type="info">
+  FinOps relies on accurate cost data. Costs are computed from your generations' token usage and your [model pricing definitions](/docs/finops/models-pricing) — keep those current for trustworthy numbers.
+</Callout>
+
+## What's in FinOps
+
+| Page | Answers |
+|------|---------|
+| **[AI Usage](/docs/finops/ai-usage)** | *How much AI are we using, and what does it cost?* |
+| **[Cost & Latency Dashboards](/docs/finops/cost-and-latency-dashboards)** | *Where does spend and latency go, by model and over time?* |
+| **[Cost & Performance Metrics](/docs/finops/performance-metrics)** | *How does cost trade off against quality and speed?* |
+| **[AI Optimizer](/docs/finops/ai-optimizer)** | *Which cheaper/faster model could we switch to safely?* |
+| **[Models & Pricing](/docs/finops/models-pricing)** | *How is cost calculated, and how do I price custom models?* |
+
+## How cost is calculated
+
+For each LLM call (generation), cost = (input tokens × input price) + (output tokens × output price), using the price from the matching [model definition](/docs/finops/models-pricing). Per-trace cost is the sum across its generations; everything else (per model, user, agent, day) rolls up from there.
+
+## In this section
+
+<Cards>
+  <Card title="AI Usage" href="/docs/finops/ai-usage" />
+  <Card title="Cost & Latency Dashboards" href="/docs/finops/cost-and-latency-dashboards" />
+  <Card title="Cost & Performance Metrics" href="/docs/finops/performance-metrics" />
+  <Card title="AI Optimizer" href="/docs/finops/ai-optimizer" />
+  <Card title="Models & Pricing" href="/docs/finops/models-pricing" />
+</Cards>
+
+## Related deep dives
+
+- [AI Cost](/docs/aigovernance/aicost) — token monitoring, budgets, ROI analytics
+- [AI Resilient](/docs/aigovernance/airesilient) — performance, SLOs, alerting

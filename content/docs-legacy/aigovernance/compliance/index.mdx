@@ -1,0 +1,80 @@
+---
+title: "AI Compliance — EU AI Act, NIST AI RMF & ISO 42001"
+description: "Run an evidence-based AI compliance program: build governance profiles per agent, collect evidence across eight categories, review and approve it, track coverage against the EU AI Act / NIST AI RMF / ISO 42001, monitor drift, and export audit reports."
+---
+
+# Compliance
+
+import { Callout, Cards, Card } from 'nextra/components'
+
+The **Compliance** workflow turns your AI governance into **audit-ready evidence**. For each agent you build a governance profile, collect evidence across eight categories, review and approve it, and track coverage against regulatory frameworks — with drift detection and audit export to prove it over time.
+
+<Callout type="info">
+  Enterprise feature. **AI Stewards** own profiles, assign work, and review; **AI Developers** complete evidence. See [Roles & Access](/docs/aigovernance/rbac).
+</Callout>
+
+## Frameworks
+
+Evidence and controls map to three frameworks:
+
+| Framework | Focus |
+|-----------|-------|
+| **EU AI Act** | Risk classification (Unacceptable / High / Limited / Minimal) and the obligations that follow |
+| **NIST AI RMF** | The Govern / Map / Measure / Manage functions |
+| **ISO/IEC 42001** | AI management-system controls |
+
+## How the program works
+
+```text
+   Steward                                  Developer
+   ───────                                  ─────────
+   create governance profile  ──assign──►   accept request (Available Requests)
+        │                                          │
+        │                                    fill 8 evidence categories
+        │                                          │
+   review (My Requests)  ◄──────submit────────────┘
+        │
+        ├─ request changes ──► (developer revises) ──► resubmit
+        └─ approve ──► counts toward Framework Coverage ──► Audit & Export
+```
+
+1. **Build a profile** — a steward creates a governance profile for an agent and selects the frameworks that apply.
+2. **Collect evidence** — the work is assigned to a developer (or filled by the steward) across eight evidence categories. See [Evidence Collection](/docs/aigovernance/compliance/evidence-collection).
+3. **Review & approve** — the steward reviews submissions, requests changes, or approves. See [Requests & Review](/docs/aigovernance/compliance/requests).
+4. **Track coverage** — approved evidence rolls up into per-framework coverage. See [Framework Coverage](/docs/aigovernance/compliance/framework-coverage).
+5. **Monitor drift** — runtime behavior is compared to the declared profile; gaps raise [Drift Alerts](/docs/aigovernance/compliance/drift-alerts).
+6. **Prove it** — export audit reports any time. See [Audit & Export](/docs/aigovernance/compliance/audit-export).
+
+## The evidence model
+
+Evidence is organized into **eight categories** and can take **four forms**:
+
+**Categories:** Use Case & Scope · Risk Classification · Data Governance · Human Oversight · Security & Abuse Prevention · Bias & Fairness · Transparency & User Rights · Legal & Accountability.
+
+**Forms of evidence:**
+
+| Type | What it is |
+|------|------------|
+| **Declarative** | Text entered directly into structured forms |
+| **Attestation** | A human-confirmed, signed statement (with an expiry) |
+| **Attachment** | A supporting document (policy, test report, screenshot) |
+| **Runtime-Derived** | Automatically computed from your trace data (e.g. latency-SLA adherence) |
+
+## Profile status
+
+A governance profile moves through a clear lifecycle: **Draft → Pending Review → (Changes Requested ↔ Pending Review) → Approved → Archived**.
+
+## In this section
+
+<Cards>
+  <Card title="Evidence Collection" href="/docs/aigovernance/compliance/evidence-collection" />
+  <Card title="Requests & Review" href="/docs/aigovernance/compliance/requests" />
+  <Card title="Framework Coverage" href="/docs/aigovernance/compliance/framework-coverage" />
+  <Card title="Drift Alerts" href="/docs/aigovernance/compliance/drift-alerts" />
+  <Card title="Audit & Export" href="/docs/aigovernance/compliance/audit-export" />
+</Cards>
+
+## Next steps
+
+- [Evidence Collection](/docs/aigovernance/compliance/evidence-collection) — start a governance profile.
+- [Roles & Access](/docs/aigovernance/rbac) — who can do what.

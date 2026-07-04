@@ -1,0 +1,23 @@
+{
+  "index": {
+    "title": "Home",
+    "type": "page",
+    "href": "/"
+  },
+  "_docs_legacy_disabled": { "display": "hidden", "title": "Docs (legacy Nextra — disabled)" },
+  "privacy": {
+    "title": "Privacy Policy",
+    "type": "page",
+    "display": "hidden"
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "type": "page",
+    "display": "hidden"
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "type": "page",
+    "display": "hidden"
+  }
+}

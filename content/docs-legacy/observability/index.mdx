@@ -1,0 +1,51 @@
+---
+title: "LLM Observability — Traces, Sessions & Users"
+description: "See exactly what your AI is doing. AgenticAnts observability captures every trace and observation — LLM calls, spans, tool calls, and events — with cost, latency, tokens, and scores, grouped into sessions and attributed to users."
+---
+
+# Observability
+
+import { Callout, Cards, Card } from 'nextra/components'
+
+Observability is the foundation of the platform: every call your AI app makes is captured as a **trace**, broken down into nested **observations**, and enriched with cost, latency, token usage, and quality scores. From there you can debug a single request, follow a multi-turn conversation, or analyze usage by person.
+
+<Callout type="info">
+  New here? Start with [Sending Data In](/docs/observability/ingestion) to instrument your app, then come back to explore your traces.
+</Callout>
+
+## The data model
+
+| Concept | What it is |
+|---------|------------|
+| **Trace** | One end-to-end request or run of your app (e.g. a single chat turn or API call). The top-level unit. |
+| **Observation** | A step inside a trace. Three kinds: **spans** (work/tool calls), **generations** (LLM calls, with model, tokens, cost), and **events** (point-in-time logs). Observations nest to form a tree. |
+| **Session** | A group of related traces sharing a `sessionId` — e.g. a whole conversation. |
+| **User** | An end user (`userId`) attached to traces, enabling per-person analytics. |
+| **Score** | A quality/evaluation value attached to a trace or observation — from the API, an [evaluator](/docs/llmops/evaluations), or [human annotation](/docs/llmops/annotation). |
+
+```text
+Session  ────────────────────────────────────────────────
+  └─ Trace  (one request)
+       ├─ Span: "retrieve context"
+       │    └─ Generation: "embed query"  (model, tokens, cost)
+       ├─ Generation: "answer"            (model, tokens, cost, latency)
+       └─ Event: "guardrail checked"
+     + Scores: quality=0.9, helpfulness="good"
+```
+
+## In this section
+
+<Cards>
+  <Card title="Traces & Observations" href="/docs/observability/traces" />
+  <Card title="Sessions" href="/docs/observability/sessions" />
+  <Card title="Users" href="/docs/observability/users" />
+  <Card title="Agent Graphs" href="/docs/observability/trace-graphs" />
+  <Card title="Multimodal & Media" href="/docs/observability/media" />
+  <Card title="Sending Data In" href="/docs/observability/ingestion" />
+</Cards>
+
+## Related
+
+- [Core Concepts: Tracing](/docs/core-concepts/tracing) and [Observability](/docs/core-concepts/observability)
+- [Evaluation & scoring](/docs/llmops) — turn traces into measured quality
+- [FinOps](/docs/finops) — turn traces into cost & latency insight

@@ -1,0 +1,44 @@
+---
+title: "Users"
+description: "Analyze AI usage per end user in AgenticAnts — total events, cost, and token consumption by userId, with first/last activity and drill-through to that user's sessions and traces."
+---
+
+# Users
+
+import { Callout } from 'nextra/components'
+
+The **Users** view breaks activity down by end user, so you can see who is using your AI app, how much, and at what cost.
+
+<Callout type="info">
+  Open it from **Users** in the left nav. A user appears here when traces are sent with a `userId` — set it when you instrument your app (see [Sending Data In](/docs/observability/ingestion)).
+</Callout>
+
+## What it shows
+
+For each `userId`:
+
+- **Total events** — traces and observations attributed to the user
+- **Total cost** and **total tokens** consumed
+- **First and last activity** timestamps
+- **Environment**
+
+Filter by timestamp and environment, and search by user ID.
+
+## User detail
+
+Open a user to see their activity over time and drill through to that user's [sessions](/docs/observability/sessions) and [traces](/docs/observability/traces).
+
+## Common uses
+
+- **Spot heavy users** — find who drives the most cost or volume.
+- **Support & debugging** — jump straight to a specific user's traces when investigating a report.
+- **Per-user cost** — understand consumption per customer or per seat.
+
+<Callout type="warning">
+  `userId` is whatever identifier you send. Use a stable, non-sensitive identifier (not raw PII) where possible, and govern access with [Roles & Access](/docs/aigovernance/rbac).
+</Callout>
+
+## Next steps
+
+- [Sessions](/docs/observability/sessions) — a user's conversations.
+- [FinOps](/docs/finops) — cost analysis across users, models, and agents.

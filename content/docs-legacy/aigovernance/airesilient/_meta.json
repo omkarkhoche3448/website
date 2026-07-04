@@ -1,0 +1,10 @@
+{
+  "index": "Overview",
+  "tracing": "Distributed Tracing",
+  "metrics": "Metrics & Monitoring",
+  "alerting": "Alerting & Notifications",
+  "incident-response": "Incident Response",
+  "performance": "Performance Optimization"
+}
+
+

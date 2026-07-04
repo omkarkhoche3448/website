@@ -1,0 +1,11 @@
+{
+  "index": "Overview",
+  "datasets": "Datasets",
+  "annotation": "Human Annotation",
+  "model-lifecycle": "Model Lifecycle Management",
+  "prompt-ops": "Prompt Operations",
+  "model-governance": "Model Governance",
+  "performance-optimization": "Performance Optimization",
+  "model-versioning": "Model Versioning & Deployment"
+}
+

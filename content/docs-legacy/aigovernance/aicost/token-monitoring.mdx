@@ -1,0 +1,46 @@
+---
+title: "LLM Token Monitoring, AI Cost Tracking & AI Productivity | ANTS"
+description: "Track LLM token usage, AI API costs, AI productivity, and per-agent consumption in real time with enterprise AI observability, cost monitoring, and actionable usage insights."
+---
+
+# Token Monitoring
+
+Monitor and optimize token usage across all your AI operations.
+
+## Token Tracking
+
+Track every token consumed by your AI systems:
+
+```typescript
+// Get token usage
+const usage = await ants.finops.getTokenUsage({
+  period: 'last_24h',
+  groupBy: 'model'
+})
+
+console.log(`GPT-4: ${usage.gpt4} tokens`)
+console.log(`GPT-3.5: ${usage.gpt35} tokens`)
+console.log(`Total cost: $${usage.totalCost}`)
+```
+
+## Usage by Model
+
+| Model | Cost per 1K tokens | Use Case |
+|-------|-------------------|----------|
+| GPT-4 | $0.03 | Complex reasoning |
+| GPT-3.5 Turbo | $0.002 | Simple tasks |
+| Claude 3 | $0.015 | Long context |
+
+## Optimization Tips
+
+1. Use smaller models where appropriate
+2. Cache common responses
+3. Optimize prompts for brevity
+4. Implement token limits
+
+## Next Steps
+
+- [Cost Tracking](/docs/aigovernance/aicost/cost-tracking)
+- [Budget Management](/docs/aigovernance/aicost/budgets)
+
+

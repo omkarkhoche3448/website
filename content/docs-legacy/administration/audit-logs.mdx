@@ -1,0 +1,34 @@
+---
+title: "Audit Logs"
+description: "Review the audit trail in AgenticAnts — a record of who did what and when across your organization and projects, for security, accountability, and compliance evidence."
+---
+
+# Audit Logs
+
+import { Callout } from 'nextra/components'
+
+**Audit Logs** record administrative and security-relevant actions across your organization and projects — who did what, and when — so you have a trail for security reviews, accountability, and compliance.
+
+<Callout type="info">
+  Enterprise feature. Available to administrators in settings. Requires an appropriate admin role.
+</Callout>
+
+## What's recorded
+
+Audit entries capture actions such as:
+
+- **Access & membership** — invitations, role changes, sign-ins via [SSO](/docs/administration/sso).
+- **Configuration** — changes to settings, API keys, and integrations.
+- **Governance actions** — model approvals, policy/sanction changes, and evidence approvals (these also appear in the [Compliance](/docs/aigovernance/compliance) activity history).
+
+Each entry includes the actor, the action, the affected resource, and a timestamp.
+
+## Using audit logs
+
+- **Investigate** — trace a configuration or access change back to who made it.
+- **Demonstrate compliance** — audit trails are part of the evidence in [Audit & Export](/docs/aigovernance/compliance/audit-export).
+
+## Next steps
+
+- [Roles & Access (RBAC)](/docs/aigovernance/rbac) — control who can do what in the first place.
+- [Compliance → Audit & Export](/docs/aigovernance/compliance/audit-export) — governance-specific audit reporting.

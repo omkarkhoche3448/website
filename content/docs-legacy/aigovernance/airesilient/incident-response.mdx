@@ -1,0 +1,35 @@
+---
+title: "AI Incident Response, Security & Runtime Monitoring | ANTS Platform"
+description: "Maintain AI productivity and AI operational resilience with real-time AI incident response, observability, runtime monitoring, and security workflows for AI agents and LLM applications."
+---
+
+# Incident Response
+
+Quickly diagnose and resolve issues with automated incident management.
+
+## Incident Management
+
+```python
+# Get active incidents
+incidents = ants.sre.get_incidents(status='open')
+
+for incident in incidents:
+    print(f"{incident.title}: {incident.severity}")
+    
+    # Analyze root cause
+    root_cause = ants.sre.analyze_incident(incident.id)
+    print(f"Root cause: {root_cause.description}")
+```
+
+## Automated Response
+
+Configure automated responses to common issues:
+- Auto-scaling
+- Circuit breakers
+- Failover routing
+
+## Next Steps
+
+- [Performance Optimization](/docs/aigovernance/airesilient/performance)
+
+

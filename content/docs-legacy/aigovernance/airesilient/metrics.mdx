@@ -1,0 +1,31 @@
+# Metrics & Monitoring
+
+Track performance metrics and monitor your AI systems in real-time.
+
+## Key Metrics
+
+```python
+metrics = ants.sre.get_metrics(
+    agent='customer-support',
+    period='last_24h'
+)
+
+print(f"Latency p95: {metrics.latency.p95}ms")
+print(f"Throughput: {metrics.throughput} req/s")
+print(f"Error rate: {metrics.error_rate}%")
+```
+
+## Performance Tracking
+
+Monitor:
+- Latency (p50, p95, p99)
+- Throughput
+- Error rates
+- Success rates
+
+## Next Steps
+
+- [Alerting](/docs/aigovernance/airesilient/alerting)
+- [Performance Optimization](/docs/aigovernance/airesilient/performance)
+
+

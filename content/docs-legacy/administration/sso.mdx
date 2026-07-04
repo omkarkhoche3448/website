@@ -1,0 +1,35 @@
+---
+title: "Single Sign-On (SSO)"
+description: "Set up enterprise SSO for AgenticAnts — authenticate users through your identity provider (OAuth / OIDC / SAML) with domain-based routing, so members sign in with corporate credentials and are provisioned to your organization."
+---
+
+# Single Sign-On (SSO)
+
+import { Callout } from 'nextra/components'
+
+**Single Sign-On** lets your team sign in to AgenticAnts with your corporate identity provider, so access follows your existing identity and offboarding processes.
+
+<Callout type="info">
+  Enterprise feature. SSO is configured per organization, typically with help from your AgenticAnts contact for production tenants. Requires the **Owner** role.
+</Callout>
+
+## What's supported
+
+- **OAuth / OIDC / SAML** identity providers.
+- **Domain-based routing** — users whose email is on your verified domain are routed to your organization's SSO and provisioned automatically.
+- **Encrypted credentials** — provider client secrets are stored encrypted.
+
+## Setting it up
+
+1. In your identity provider, register an application for AgenticAnts and note the issuer/metadata, client ID, and client secret (or SAML metadata).
+2. Provide these to AgenticAnts to configure SSO for your organization and the email domain(s) to route.
+3. Test sign-in with a pilot user, then roll out to the organization.
+
+<Callout type="info">
+  For provisioning at scale, the platform also supports **SCIM** (user provisioning) via the public API — see the [API Reference](/docs/api-reference).
+</Callout>
+
+## Next steps
+
+- [Members & Roles](/docs/administration/members-and-roles) — roles for provisioned users.
+- [Audit Logs](/docs/administration/audit-logs) — track access and changes.

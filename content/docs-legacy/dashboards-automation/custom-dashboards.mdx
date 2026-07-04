@@ -1,0 +1,45 @@
+---
+title: "Custom Dashboards"
+description: "Build your own analytics dashboards in AgenticAnts — create named dashboards, add and arrange widgets, apply filters across all widgets, and clone dashboards to share standard views across your team."
+---
+
+# Custom Dashboards
+
+import { Callout, Steps } from 'nextra/components'
+
+Beyond the prebuilt [FinOps dashboards](/docs/finops/cost-and-latency-dashboards), you can build **custom dashboards** — named, reusable analytics views composed of [widgets](/docs/dashboards-automation/widgets) — to track exactly the metrics your team cares about.
+
+<Callout type="info">
+  Open them from **Dashboards** in the left nav.
+</Callout>
+
+## Building a dashboard
+
+<Steps>
+
+### Create a dashboard
+
+Create a named dashboard in your project.
+
+### Add widgets
+
+Add [widgets](/docs/dashboards-automation/widgets) — charts and tables over your trace, score, and cost data — and arrange them in a layout.
+
+### Apply filters
+
+Set dashboard-level filters (time range, environment, and trace/observation attributes) that apply to **every widget** at once, so the whole view reflects the same slice.
+
+### Save and reuse
+
+Save the layout. **Clone** a dashboard to create variants or to share a standard view with your team.
+
+</Steps>
+
+## What you can put on a dashboard
+
+Widgets can chart metrics like trace volume, cost, latency, and token usage, and score aggregates — over time or broken down by dimensions such as model, user, or tag. See [Widgets](/docs/dashboards-automation/widgets) for the full set of chart types and configuration.
+
+## Next steps
+
+- [Widgets](/docs/dashboards-automation/widgets) — the building blocks.
+- [FinOps dashboards](/docs/finops/cost-and-latency-dashboards) — prebuilt cost & latency views.

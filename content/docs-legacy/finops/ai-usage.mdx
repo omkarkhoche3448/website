@@ -1,0 +1,37 @@
+---
+title: "AI Usage"
+description: "Track AI consumption across your organization in AgenticAnts — interactions, token usage, and cost over time, broken down by model, agent, and user, with time-range and environment filters."
+---
+
+# AI Usage
+
+import { Callout } from 'nextra/components'
+
+**AI Usage** is the top-level view of how much AI your organization is consuming and what it costs — the starting point for any FinOps investigation.
+
+<Callout type="info">
+  Open it from **FinOps → AI Usage**. Numbers are derived from your [traces](/docs/observability/traces), so accurate cost requires up-to-date [model pricing](/docs/finops/models-pricing).
+</Callout>
+
+## What it shows
+
+- **Total cost** and **token usage** for the selected period.
+- **Trends over time** — usage and spend trajectory.
+- **Breakdowns** — by model, by agent, and by user, so you can see where consumption concentrates.
+
+## Filters
+
+- **Time range** — with lookback limits per plan entitlement.
+- **Environment** — production, staging, etc.
+- Plus custom trace filters.
+
+## How to use it
+
+1. Start broad: total cost and the usage trend for the period.
+2. Break down by **model** and **agent** to find the biggest contributors.
+3. From a hotspot, jump to the [Cost & Performance Metrics](/docs/finops/performance-metrics) to weigh cost against quality, or the [AI Optimizer](/docs/finops/ai-optimizer) to find a cheaper model.
+
+## Next steps
+
+- [Cost & Latency Dashboards](/docs/finops/cost-and-latency-dashboards) — detailed cost and latency breakdowns.
+- [AI Optimizer](/docs/finops/ai-optimizer) — turn high spend into a savings recommendation.

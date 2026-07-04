@@ -1,0 +1,430 @@
+# Installation
+
+This guide covers all installation methods for AgenticAnts SDKs and integrations.
+
+import { Callout, Tabs } from 'nextra/components'
+
+## Auto-Instrumentation (Fastest Setup)
+
+<Callout type="info">
+  **Recommended for quick start!** Auto-instrumentation captures all LLM calls automatically with ~10 lines of setup code. No changes to your existing code needed.
+</Callout>
+
+### Python
+
+```bash
+pip install traceloop-sdk opentelemetry-exporter-otlp-proto-http
+```
+
+### JavaScript/TypeScript
+
+```bash
+npm install @traceloop/node-server-sdk
+# or
+yarn add @traceloop/node-server-sdk
+```
+
+[See Quick Start Guide for setup instructions →](/docs/getting-started/quick-start#option-a-auto-instrumentation-2-minutes)
+
+---
+
+## System Requirements
+
+### JavaScript/TypeScript
+- Node.js 20.0.0 or higher
+- npm 9.0.0 or higher (or yarn/pnpm equivalent)
+- TypeScript 4.5+ (if using TypeScript)
+
+### Python
+- Python 3.9 or higher
+- pip 21.0 or higher (or poetry/pipenv)
+
+## SDK Installation
+
+### JavaScript/TypeScript SDK
+
+The JavaScript SDK is available as a main package or as individual modular packages:
+
+<Tabs items={['npm', 'yarn', 'pnpm']}>
+  <Tabs.Tab>
+    ```bash
+    # Install main package (includes all sub-packages)
+    npm install ants-platform
+
+    # Or install specific packages
+    npm install @antsplatform/tracing @antsplatform/otel
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    # Install main package
+    yarn add ants-platform
+
+    # Or install specific packages
+    yarn add @antsplatform/tracing @antsplatform/otel
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    # Install main package
+    pnpm add ants-platform
+
+    # Or install specific packages
+    pnpm add @antsplatform/tracing @antsplatform/otel
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+#### Verify Installation
+
+```typescript
+import { startObservation } from '@antsplatform/tracing'
+
+console.log('Ants Platform SDK installed successfully!')
+```
+
+### Python SDK
+
+<Tabs items={['pip', 'poetry', 'pipenv']}>
+  <Tabs.Tab>
+    ```bash
+    pip install ants-platform
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    poetry add ants-platform
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    pipenv install ants-platform
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+#### Verify Installation
+
+```python
+from ants_platform import AntsPlatform
+
+print('Ants Platform SDK installed successfully!')
+```
+
+## Framework Integrations
+
+### LangChain Integration
+
+<Tabs items={['JavaScript', 'Python']}>
+  <Tabs.Tab>
+    ```bash
+    npm install @antsplatform/langchain langchain
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    pip install ants-platform[langchain]
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### LlamaIndex Integration
+
+```bash
+# Python only
+pip install ants-platform[llamaindex]
+```
+
+### AutoGen Integration
+
+```bash
+# Python only
+pip install ants-platform[autogen]
+```
+
+### Haystack Integration
+
+```bash
+# Python only
+pip install ants-platform[haystack]
+```
+
+### Semantic Kernel Integration
+
+```bash
+# Python only
+pip install ants-platform[semantic-kernel]
+```
+
+## OpenTelemetry Integration
+
+AgenticAnts is fully compatible with OpenTelemetry for standardized observability.
+
+### JavaScript
+
+```bash
+npm install @opentelemetry/api @opentelemetry/sdk-node @antsplatform/otel
+```
+
+### Python
+
+```bash
+pip install opentelemetry-api opentelemetry-sdk ants-platform[opentelemetry]
+```
+
+## Development Installation
+
+For contributors and advanced users who want to install from source:
+
+### JavaScript/TypeScript
+
+```bash
+# Clone the repository
+git clone https://github.com/ants-platform/ants-platform-js.git
+cd ants-platform-js
+
+# Install dependencies
+pnpm install
+
+# Build the SDK
+pnpm run build
+
+# Link locally
+pnpm link
+
+# In your project
+pnpm link ants-platform
+```
+
+### Python
+
+```bash
+# Clone the repository
+git clone https://github.com/ants-platform/ants-platform-python.git
+cd ants-platform-python
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install in development mode
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+```
+
+## Environment Setup
+
+### Environment Variables
+
+Create a `.env` file in your project root:
+
+```bash
+# Required
+ANTS_PLATFORM_PUBLIC_KEY=pk-ap-your-public-key-here
+ANTS_PLATFORM_SECRET_KEY=sk-ap-your-secret-key-here
+
+# Optional
+ANTS_PLATFORM_HOST=https://api.agenticants.ai
+ANTS_PLATFORM_ENVIRONMENT=production
+ANTS_PLATFORM_TIMEOUT=30000
+ANTS_PLATFORM_BATCH_SIZE=100
+ANTS_PLATFORM_FLUSH_INTERVAL=5000
+```
+
+### Configuration File
+
+Alternatively, create an `agenticants.config.js` or `agenticants.yaml`:
+
+<Tabs items={['JavaScript', 'YAML']}>
+  <Tabs.Tab>
+    ```javascript
+    // ants-platform.config.js
+    module.exports = {
+      publicKey: process.env.ANTS_PLATFORM_PUBLIC_KEY,
+      secretKey: process.env.ANTS_PLATFORM_SECRET_KEY,
+      host: process.env.ANTS_PLATFORM_HOST || 'https://api.agenticants.ai',
+      environment: process.env.ANTS_PLATFORM_ENVIRONMENT || 'production',
+      timeout: 30000,
+      batch: {
+        size: 100,
+        flushInterval: 5000,
+      },
+      sampling: {
+        rate: 1.0, // Sample 100% of traces
+      },
+    }
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```yaml
+    # ants-platform.yaml
+    publicKey: ${ANTS_PLATFORM_PUBLIC_KEY}
+    secretKey: ${ANTS_PLATFORM_SECRET_KEY}
+    host: ${ANTS_PLATFORM_HOST:https://api.agenticants.ai}
+    environment: ${ANTS_PLATFORM_ENVIRONMENT:production}
+    timeout: 30000
+    
+    batch:
+      size: 100
+      flushInterval: 5000
+    
+    sampling:
+      rate: 1.0
+    
+    features:
+      autoInstrumentation: true
+      errorTracking: true
+      performanceMonitoring: true
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+## Version Management
+
+### Check Current Version
+
+<Tabs items={['JavaScript', 'Python']}>
+  <Tabs.Tab>
+    ```bash
+    npm list ants-platform
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    pip show ants-platform
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### Update to Latest Version
+
+<Tabs items={['JavaScript', 'Python']}>
+  <Tabs.Tab>
+    ```bash
+    npm update ants-platform
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    pip install --upgrade ants-platform
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### Install Specific Version
+
+<Tabs items={['JavaScript', 'Python']}>
+  <Tabs.Tab>
+    ```bash
+    npm install ants-platform@1.0.11
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    pip install ants-platform==3.3.8
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+## Troubleshooting
+
+### Installation Fails
+
+If installation fails, try:
+
+1. **Clear package cache**
+   ```bash
+   npm cache clean --force
+   # or
+   pip cache purge
+   ```
+
+2. **Update package manager**
+   ```bash
+   npm install -g npm@latest
+   # or
+   pip install --upgrade pip
+   ```
+
+3. **Check Node/Python version**
+   ```bash
+   node --version  # Should be 20+
+   python --version  # Should be 3.9+
+   ```
+
+### Permission Errors
+
+On macOS/Linux, you might need sudo:
+
+```bash
+sudo npm install -g ants-platform
+# or use nvm to avoid sudo
+```
+
+For Python, use virtual environments:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install ants-platform
+```
+
+### Network Issues
+
+If you're behind a corporate proxy:
+
+```bash
+# npm
+npm config set proxy http://proxy.company.com:8080
+npm config set https-proxy http://proxy.company.com:8080
+
+# pip
+pip install --proxy http://proxy.company.com:8080 ants-platform
+```
+
+### Import Errors
+
+If you get import errors after installation:
+
+<Tabs items={['JavaScript', 'Python']}>
+  <Tabs.Tab>
+    ```typescript
+    // Try different import styles
+    import { startObservation } from '@antsplatform/tracing'
+    // or
+    const { startObservation } = require('@antsplatform/tracing')
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```python
+    # Verify Python path
+    import sys
+    print(sys.path)
+    
+    # Try absolute import
+    from ants_platform import AntsPlatform
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+<Callout type="info">
+  **Need Help?** Visit our [Discord community](https://discord.gg/HnC7ZZNu) or check [GitHub Issues](https://github.com/ants-platform/ants-platform-js/issues).
+</Callout>
+
+## Next Steps
+
+After installation, proceed to:
+
+- [Authentication](/docs/getting-started/authentication) - Set up API keys and authentication
+- [Quick Start](/docs/getting-started/quick-start) - Build your first monitored agent
+- [Integrations](/docs/integrations) - Integrate with your AI framework
+
+<div style={{ marginTop: '2rem' }}>
+  [
+    Set Up Authentication →
+  ](/docs/getting-started/authentication)
+</div>
+
+

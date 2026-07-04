@@ -1,0 +1,29 @@
+{
+  "index": "Overview",
+  "-- SDKs": {
+    "type": "separator",
+    "title": "SDKs"
+  },
+  "python-sdk": "Python SDK",
+  "js-sdk": "JS/TS SDK",
+  "java-sdk": "Java SDK",
+  "-- Frameworks": {
+    "type": "separator",
+    "title": "AI Frameworks"
+  },
+  "crewai": "CrewAI",
+  "langchain": "LangChain & LangGraph",
+  "-- Coding Agents": {
+    "type": "separator",
+    "title": "AI Coding Agents"
+  },
+  "coding-agent-telemetry": "Coding-Agent Telemetry",
+  "coding-agent-telemetry-mdm": "Enterprise MDM Rollout",
+  "-- Enterprise": {
+    "type": "separator",
+    "title": "Enterprise Tools"
+  },
+  "jira": "JIRA Integration",
+  "slack": "Slack Integration",
+  "linear": "Linear Integration"
+}

@@ -1,0 +1,33 @@
+---
+title: "AI Observability & Real-Time AI Alerting Platform | Real-Time LLM Monitoring"
+description: "Improve AI productivity with enterprise AI observability, runtime monitoring, anomaly detection, and real-time alerting for AI agents, copilots, and LLM workflows"
+---
+
+# Alerting & Notifications
+
+Set up proactive alerts to detect issues before users complain.
+
+## Creating Alerts
+
+```typescript
+await ants.sre.createAlert({
+  name: 'High Error Rate',
+  condition: 'error_rate > 5%',
+  window: '5m',
+  severity: 'critical',
+  channels: ['slack', 'pagerduty']
+})
+```
+
+## Alert Types
+
+- Performance alerts (latency, throughput)
+- Error rate alerts
+- Budget alerts
+- Security alerts
+
+## Next Steps
+
+- [Incident Response](/docs/aigovernance/airesilient/incident-response)
+
+

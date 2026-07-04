@@ -1,0 +1,47 @@
+# CrewAI Integration
+
+import { Callout, Cards, Card } from 'nextra/components'
+
+ANTS Platform gives you full observability for CrewAI — traces, cost,
+latency, agent attribution, and error analysis — with zero changes to
+your crew logic.
+
+<video src="/crew_demo.mp4" autoPlay loop muted playsInline style={{ borderRadius: '8px', border: '1px solid #e5e7eb', marginTop: '1rem', marginBottom: '1rem', width: '100%' }} />
+
+## Choose your integration
+
+<Cards>
+  <Card title="Native OTel (CrewAI Enterprise)" href="/docs/integrations/crewai/otel">
+    Zero-code. Set two env vars and point CrewAI's built-in OTel exporter at our endpoint. Recommended for CrewAI Enterprise customers.
+  </Card>
+  <Card title="SDK + EventListener" href="/docs/integrations/crewai/sdk">
+    For self-hosted CrewAI or projects that want full Python-SDK control. Three-line `EventListener` registration in `crew.py`.
+  </Card>
+</Cards>
+
+## What gets captured
+
+Both approaches produce the same trace shape in ANTS Platform:
+
+- **Crew executions** — kickoff to completion, with `framework:crewai` and `crew:<name>` tags
+- **Agent steps** — role, goal, tool inventory, per-agent cost/latency rollups
+- **LLM calls** — model, prompt/completion messages, tokens, cost (computed server-side)
+- **Tool usage** — humanised tool name, arguments, output
+- **Task execution** — task description, expected output, actual output
+- **Errors** — attributed to the exact agent / task / LLM call
+
+```
+MarketIntelligenceContentPipelineCrew   (root)
+├── research_market_signals              (task)
+│   └── Senior Market Research Analyst   (agent)
+│       ├── LLM Call (gpt-4o-mini)
+│       └── Search the internet with serper
+├── draft_content_strategy
+│   └── Content Strategist → LLM + tools
+└── editorial_review_and_publish_plan
+    └── Editor-in-Chief → LLM
+```
+
+<Callout type="info">
+  Already running CrewAI Enterprise? Native OTel is the fastest path — no code changes, no `pip install`. Start with the [Native OTel guide](/docs/integrations/crewai/otel).
+</Callout>

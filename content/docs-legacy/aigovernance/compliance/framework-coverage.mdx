@@ -1,0 +1,54 @@
+---
+title: "Framework Coverage"
+description: "Track AI compliance coverage against the EU AI Act, NIST AI RMF, and ISO 42001 — see completed vs. partial vs. not-assessed controls per framework, coverage percentage, and the gaps that remain across your agents."
+---
+
+# Framework Coverage
+
+import { Callout } from 'nextra/components'
+
+Framework Coverage is the compliance scoreboard. It rolls up approved evidence into a coverage percentage per framework and shows exactly which controls are complete, partial, or not yet assessed — so you know how close you are to audit-ready and where the gaps are.
+
+<Callout type="info">
+  Enterprise feature. Open it from **AI Governance → Compliance → Framework Coverage**. Coverage reflects **approved** evidence — see [Requests & Review](/docs/aigovernance/compliance/requests).
+</Callout>
+
+## What it shows
+
+For each framework — **EU AI Act**, **NIST AI RMF**, **ISO 42001** — you see:
+
+- **Coverage %** — completed controls as a share of total required controls.
+- **Control breakdown** — how many controls are **completed**, **partial**, or **not assessed**.
+- **The gap list** — the specific controls still outstanding.
+- **Agent × framework status** — which agents meet which framework requirements, so you can spot the laggards.
+
+## Coverage status
+
+Coverage rolls up into an at-a-glance status per framework:
+
+| Status | Meaning |
+|--------|---------|
+| **Pass** | High coverage — effectively audit-ready |
+| **Monitoring** | Partial coverage — in progress, watch the gaps |
+| **Fail** | Low coverage — significant work remains |
+
+## How coverage is calculated
+
+Coverage is the ratio of **completed evidence items to total required items** for the framework, across the agents in scope. Approving evidence in [Requests & Review](/docs/aigovernance/compliance/requests) is what moves the needle; runtime-derived fields contribute automatically as your agents run.
+
+<Callout type="info">
+  Filter the view to a single framework to focus a remediation push (e.g. "get EU AI Act to Pass"), or view all frameworks together for an executive summary.
+</Callout>
+
+## Closing gaps
+
+1. Sort by coverage to find the framework or agent that's furthest behind.
+2. Open the gap list to see the outstanding controls.
+3. Create or assign the evidence for those controls in [Evidence Collection](/docs/aigovernance/compliance/evidence-collection).
+4. Approve the submissions — coverage updates as evidence is approved.
+
+## Next steps
+
+- [Evidence Collection](/docs/aigovernance/compliance/evidence-collection) — fill the outstanding controls.
+- [Drift Alerts](/docs/aigovernance/compliance/drift-alerts) — make sure approved controls stay true at runtime.
+- [Audit & Export](/docs/aigovernance/compliance/audit-export) — package coverage for auditors.

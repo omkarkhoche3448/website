@@ -1,0 +1,47 @@
+---
+title: "Cost & Latency Dashboards"
+description: "Monitor AI cost and latency in AgenticAnts with prebuilt dashboards — model-by-model cost breakdowns, spend over time, and p95/p99 latency by model, all filterable by date range and environment."
+---
+
+# Cost & Latency Dashboards
+
+import { Callout } from 'nextra/components'
+
+FinOps includes two prebuilt dashboards — **Cost** and **Latency** — that surface the most-used spend and performance views without any setup.
+
+<Callout type="info">
+  Open them from **FinOps → Cost Dashboard** and **FinOps → Latency Dashboard**. Want a custom view instead? Build one with [Custom Dashboards](/docs/dashboards-automation/custom-dashboards).
+</Callout>
+
+## Cost Dashboard
+
+A model-level view of spend:
+
+- **Cost by model** — which models drive your bill.
+- **Total spend** over the period.
+- **Volume** — traces/requests over time.
+- **Cost by user** — spend attributed to end users.
+- **Score trends** — quality alongside spend, so cuts don't quietly hurt quality.
+
+## Latency Dashboard
+
+A performance view:
+
+- **Latency distribution** — p95 / p99 response times.
+- **Generation latency by model** — which models are slow.
+- **Score analytics** — quality across agents alongside latency.
+
+## Filters
+
+Both dashboards support **date range**, **environment**, and custom trace filters.
+
+## When to use which
+
+- Use the **Cost Dashboard** for budget reviews and finding spend hotspots.
+- Use the **Latency Dashboard** for performance/SLO reviews.
+- For the **cost-versus-quality** trade-off specifically, see [Cost & Performance Metrics](/docs/finops/performance-metrics).
+
+## Next steps
+
+- [Cost & Performance Metrics](/docs/finops/performance-metrics) — cost vs. quality, in depth.
+- [AI Optimizer](/docs/finops/ai-optimizer) — act on what the dashboards reveal.

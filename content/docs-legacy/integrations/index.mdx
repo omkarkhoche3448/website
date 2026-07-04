@@ -1,0 +1,398 @@
+---
+title: "AI Agent Integrations — LangChain, CrewAI & OpenTelemetry | ANTS"
+description: "Add AI governance, shadow AI detection, security guardrails & LLM observability to LangChain, CrewAI, OpenTelemetry & more. Auto-instrumentation in ~10 lines. Python, JS/TS & Java SDKs available."
+---
+
+# Integrations Overview
+
+AgenticAnts integrates seamlessly with your existing AI stack. Connect your favorite frameworks, no-code tools, and enterprise systems.
+
+import { Cards, Card, Callout } from 'nextra/components'
+
+## Quick Start: Auto-Instrumentation (2 Minutes)
+
+<Callout type="info">
+  **Fastest way to get started!** Auto-instrumentation captures all LLM calls automatically with ~10 lines of setup code.
+</Callout>
+
+<div style={{
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+  gap: '1rem',
+  marginTop: '1rem',
+  marginBottom: '1.5rem'
+}}>
+  <a href="/docs/integrations/python-sdk#auto-instrumentation-2-minutes" style={{
+    padding: '1.25rem',
+    border: '2px solid rgb(34, 197, 94)',
+    borderRadius: '0.75rem',
+    backgroundColor: 'rgba(34, 197, 94, 0.05)',
+    textDecoration: 'none',
+    color: 'inherit',
+    cursor: 'pointer',
+    display: 'block'
+  }}>
+    <div style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '0.25rem' }}>Python Auto-Instrumentation</div>
+    <div style={{ fontSize: '0.8rem', color: 'rgb(34, 197, 94)', fontWeight: '600', marginBottom: '0.5rem' }}>2 minutes setup</div>
+    <div style={{ fontSize: '0.8rem' }}>OpenAI, Anthropic, Bedrock, and more</div>
+  </a>
+  <a href="/docs/integrations/js-sdk#auto-instrumentation-2-minutes" style={{
+    padding: '1.25rem',
+    border: '2px solid rgb(34, 197, 94)',
+    borderRadius: '0.75rem',
+    backgroundColor: 'rgba(34, 197, 94, 0.05)',
+    textDecoration: 'none',
+    color: 'inherit',
+    cursor: 'pointer',
+    display: 'block'
+  }}>
+    <div style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '0.25rem' }}>JavaScript Auto-Instrumentation</div>
+    <div style={{ fontSize: '0.8rem', color: 'rgb(34, 197, 94)', fontWeight: '600', marginBottom: '0.5rem' }}>2 minutes setup</div>
+    <div style={{ fontSize: '0.8rem' }}>OpenAI, Anthropic, Bedrock, and more</div>
+  </a>
+</div>
+
+---
+
+## Available Now
+
+### 🛠️ Developer SDKs
+
+<Cards>
+  <Card icon={<img src="/ts.svg" alt="TypeScript" width="24" height="24" />} title="JavaScript/TypeScript" href="/docs/integrations/js-sdk">
+    Full-featured SDK for Node.js
+  </Card>
+
+  <Card icon={<img src="/python.svg" alt="Python" width="24" height="24" />} title="Python" href="/docs/integrations/python-sdk">
+    Native Python integration
+  </Card>
+
+  <Card icon={<img src="/opentelemetry_icon.svg" alt="OpenTelemetry" width="24" height="24" />} title="OpenTelemetry" href="/docs/integrations/opentelemetry">
+    Standards-based observability
+  </Card>
+</Cards>
+
+### 🤖 AI Frameworks
+
+<Cards>
+  <Card icon={<img src="/crewai_logo.jpeg" alt="CrewAI" width="24" height="24" style={{ borderRadius: '4px' }} />} title="CrewAI" href="/docs/integrations/crewai">
+    Multi-agent orchestration framework
+  </Card>
+
+  <Card icon={<img src="/langchain_icon.webp" alt="LangChain" width="24" height="24" />} title="LangChain" href="/docs/integrations/langchain">
+    LLM orchestration framework
+  </Card>
+</Cards>
+
+### 🏢 Enterprise Tools
+
+<Cards>
+  <Card icon={<img src="/Jira.webp" alt="JIRA" width="24" height="24" />} title="JIRA" href="/docs/integrations/jira">
+    Project management
+  </Card>
+  
+  <Card icon={<img src="/slack.webp" alt="Slack" width="24" height="24" />} title="Slack" href="/docs/integrations/slack">
+    Team communication
+  </Card>
+
+  <Card icon={<img src="/linear-dark.svg" alt="Linear" width="24" height="24" />} title="Linear" href="/docs/integrations/linear">
+    Issue tracking
+  </Card>
+
+  <Card icon={<img src="/servicenow_logo.webp" alt="ServiceNow" width="24" height="24" />} title="ServiceNow" href="/docs/integrations">
+    Incident management
+  </Card>
+
+  <Card icon={<img src="/pagerduty_logo.webp" alt="PagerDuty" width="24" height="24" />} title="PagerDuty" href="/docs/integrations">
+    Incident response
+  </Card>
+</Cards>
+
+---
+
+## Coming Soon
+
+### 🤖 AI Frameworks
+
+<Cards>
+  <Card icon={<img src="/llamaindex_icon.webp" alt="LlamaIndex" width="24" height="24" />} title="LlamaIndex" href="/docs/integrations/llamaindex">
+    Data framework for LLMs
+  </Card>
+  
+  <Card icon={<img src="/autogen_icon.svg" alt="AutoGen" width="24" height="24" />} title="AutoGen" href="/docs/integrations/autogen">
+    Multi-agent framework
+  </Card>
+  
+  <Card icon={<img src="/microsoft_icon.svg" alt="Semantic Kernel" width="24" height="24" />} title="Semantic Kernel" href="/docs/integrations/semantic-kernel">
+    Microsoft's AI orchestration
+  </Card>
+  
+  <Card icon={<img src="/haystack_icon.webp" alt="Haystack" width="24" height="24" />} title="Haystack" href="/docs/integrations/haystack">
+    NLP framework by deepset
+  </Card>
+</Cards>
+
+### 🧩 No-Code Builders
+
+<Cards>
+  <Card icon={<img src="/flowise_logo.webp" alt="Flowise" width="24" height="24" />} title="Flowise" href="/docs/integrations/flowise">
+    Visual LLM flow builder
+  </Card>
+  
+  <Card icon={<img src="/langflow_icon.svg" alt="Langflow" width="24" height="24" />} title="Langflow" href="/docs/integrations/langflow">
+    Drag-and-drop AI apps
+  </Card>
+  
+  <Card icon={<img src="/dify_icon.webp" alt="Dify" width="24" height="24" />} title="Dify.AI" href="/docs/integrations/dify">
+    LLM app development platform
+  </Card>
+  
+  <Card icon={<img src="/n8n_icon.svg" alt="n8n" width="24" height="24" />} title="n8n" href="/docs/integrations/n8n">
+    Workflow automation
+  </Card>
+  
+  <Card icon={<img src="/lobechat_icon.webp" alt="LobeChat" width="24" height="24" />} title="LobeChat" href="/docs/integrations/lobechat">
+    Modern chatbot builder
+  </Card>
+</Cards>
+
+### 🔀 AI Gateways
+
+<Cards>
+  <Card icon={<img src="/openrouter_icon.svg" alt="OpenRouter" width="24" height="24" />} title="OpenRouter" href="/docs/integrations/openrouter">
+    Unified LLM API
+  </Card>
+  
+  <Card icon={<img src="/litellm_icon.webp" alt="LiteLLM" width="24" height="24" />} title="LiteLLM" href="/docs/integrations/litellm">
+    LLM proxy gateway
+  </Card>
+</Cards>
+
+## Quick Start Examples
+
+### JavaScript with LangChain
+
+```typescript
+import { ChatOpenAI } from '@langchain/openai'
+import { CallbackHandler } from '@antsplatform/langchain'
+
+// Tracing is configured once at startup (see the JS SDK guide).
+// The handler attaches AgenticAnts tracing per invocation.
+const handler = new CallbackHandler()
+
+const llm = new ChatOpenAI({ model: 'gpt-4o' })
+
+// All LLM calls automatically traced via the callback handler!
+const response = await llm.invoke('What is AI?', {
+  callbacks: [handler],
+})
+```
+
+### Python with OpenAI
+
+```python
+import os
+from ants_platform import AntsPlatform
+
+# Configure the AgenticAnts client (reads keys from env if omitted).
+AntsPlatform(
+    public_key=os.environ["ANTS_PLATFORM_PUBLIC_KEY"],
+    secret_key=os.environ["ANTS_PLATFORM_SECRET_KEY"],
+    host="https://api.agenticants.ai",
+)
+
+# Drop-in replacement: swap `import openai` for the line below.
+# Every OpenAI call is now auto-traced.
+from ants_platform.openai import openai
+
+response = openai.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "What is AI?"}],
+)
+```
+
+### Java with Spring Boot
+
+```java
+import com.ants.platform.client.AntsPlatformClient;
+
+@Service
+public class AgentService {
+    private final AntsPlatformClient client;
+
+    public AgentService() {
+        this.client = AntsPlatformClient.builder()
+            .url("https://api.agenticants.ai")
+            .credentials(
+                System.getenv("ANTS_PLATFORM_PUBLIC_KEY"),
+                System.getenv("ANTS_PLATFORM_SECRET_KEY")
+            )
+            .build();
+    }
+
+    // All agent operations automatically traced!
+    public String processQuery(String query) {
+        // Your agent logic here
+    }
+}
+```
+
+### No-Code with Flowise
+
+```yaml
+# In Flowise, add AgenticAnts node:
+1. Drag "AgenticAnts" node to canvas
+2. Connect to your flow
+3. Configure API key
+4. All flows automatically monitored!
+```
+
+## Integration Benefits
+
+### Automatic Instrumentation
+
+Most integrations provide zero-code instrumentation:
+
+```python
+# Attach the AgenticAnts callback handler to your LangChain runnable.
+from ants_platform.langchain import CallbackHandler
+from langchain_openai import ChatOpenAI
+
+handler = CallbackHandler()
+
+# Now all LangChain calls are automatically traced!
+llm = ChatOpenAI(model="gpt-4o")
+llm.invoke("Hello", config={"callbacks": [handler]})  # Automatically traced
+```
+
+### Comprehensive Coverage
+
+Track everything:
+- **LLM calls** - Model, tokens, cost, latency
+- **Vector searches** - Queries, results, embeddings
+- **Tool usage** - Function calls and outputs
+- **Agent decisions** - Reasoning and actions
+- **Multi-agent interactions** - Collaboration flows
+
+### Rich Context
+
+Integrations capture framework-specific data:
+
+```typescript
+// LangChain callback provides:
+{
+  chain_type: 'ConversationalRetrievalChain',
+  retriever_docs: 5,
+  prompt_template: '...',
+  llm_output: {...},
+  memory_messages: [...]
+}
+
+// AutoGen integration provides:
+{
+  agent_name: 'coder',
+  message_type: 'code_execution',
+  conversation_history: [...],
+  code_executed: '...',
+  execution_result: '...'
+}
+```
+
+## Choosing an Integration
+
+### Start with SDKs
+
+For full control and customization:
+- **JavaScript/TypeScript SDK** - Web apps, Node.js services
+- **Python SDK** - Data science, ML pipelines
+- **Java SDK** - Enterprise applications, Spring Boot services
+- **OpenTelemetry** - Multi-language, standardized
+
+### Use Framework Integrations
+
+For quick setup with existing code:
+- **LangChain** - Most popular LLM framework
+- **LlamaIndex** - RAG and data apps
+- **AutoGen** - Multi-agent systems
+
+### Try No-Code Tools
+
+For rapid prototyping:
+- **Flowise** - Visual flow builder
+- **Langflow** - Drag-and-drop interfaces
+- **Dify.AI** - Complete platform
+
+## Migration Paths
+
+### From OpenAI to AgenticAnts
+
+```typescript
+// Before
+import OpenAI from 'openai'
+const openai = new OpenAI()
+const response = await openai.chat.completions.create({ /* ... */ })
+
+// After - Add AgenticAnts with one line
+import OpenAI from 'openai'
+import { observeOpenAI } from '@antsplatform/openai'
+
+// Tracing is configured once at startup (see the JS SDK guide).
+const openai = observeOpenAI(new OpenAI())  // Automatically traced!
+
+const response = await openai.chat.completions.create({ /* ... */ })
+```
+
+### From LangSmith to AgenticAnts
+
+```python
+# Before - LangSmith
+from langsmith import Client
+client = Client()
+
+# After - AgenticAnts (drop-in replacement)
+import os
+from ants_platform import AntsPlatform
+from ants_platform.langchain import CallbackHandler
+
+AntsPlatform(
+    public_key=os.environ["ANTS_PLATFORM_PUBLIC_KEY"],
+    secret_key=os.environ["ANTS_PLATFORM_SECRET_KEY"],
+    host="https://api.agenticants.ai",
+)
+
+# Attach this handler to your LangChain calls for richer insights.
+handler = CallbackHandler()
+```
+
+## Integration Support
+
+### Community Support
+
+- **Discord**: [Join our Discord](https://discord.gg/HnC7ZZNu)
+- **GitHub**: [Report issues](https://github.com/ants-platform)
+- **Documentation**: Comprehensive guides for each integration
+
+### Enterprise Support
+
+- **Dedicated support** team
+- **Custom integrations** built for you
+- **Migration assistance** from other platforms
+- **Training and onboarding**
+
+## Request an Integration
+
+Don't see your tool? Let us know! Request a new integration from the dashboard at [https://app.agenticants.ai](https://app.agenticants.ai), or reach out on [Discord](https://discord.gg/HnC7ZZNu).
+
+## Next Steps
+
+Choose your integration and get started:
+
+<div style={{ marginTop: '2rem' }}>
+  <a href="/docs/integrations/langchain" style={{ padding: '0.75rem 1.5rem', marginRight: '1rem', backgroundColor: '#2563eb', color: 'white', borderRadius: '0.5rem', textDecoration: 'none', display: 'inline-block', fontWeight: 600 }}>
+    Start with LangChain →
+  </a>
+  [
+    Use Python SDK →
+  ](/docs/integrations/python-sdk)
+</div>
+

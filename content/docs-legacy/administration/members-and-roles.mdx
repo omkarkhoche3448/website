@@ -1,0 +1,46 @@
+---
+title: "Members & Roles"
+description: "Invite team members to AgenticAnts and control what they can do with role-based access — Owner, AI Steward, and AI Developer roles at the organization and project level, plus email invitations and member management."
+---
+
+# Members & Roles
+
+import { Callout } from 'nextra/components'
+
+Invite people to your organization and projects, and control what they can do with **role-based access control (RBAC)**.
+
+<Callout type="info">
+  Manage members under **Organization Settings → Members** (and per-project access in project settings). For the full permission model, see [Roles & Access (RBAC)](/docs/aigovernance/rbac).
+</Callout>
+
+## Roles
+
+Roles apply at the organization level and can be refined per project:
+
+| Role | Typical capabilities |
+|------|----------------------|
+| **Owner** | Full control — members, billing, settings, and all governance actions |
+| **AI Steward** | Govern AI — approve models, set sanction/policy, review compliance evidence, manage guardrails |
+| **AI Developer** | Build and operate — instrument apps, work with prompts/datasets/experiments, complete assigned compliance evidence |
+
+<Callout type="info">
+  Governance workflows distinguish **Stewards** (who set policy and review) from **Developers** (who build and complete evidence). See [Compliance → Requests & Review](/docs/aigovernance/compliance/requests).
+</Callout>
+
+## Inviting members
+
+1. Go to **Organization Settings → Members**.
+2. **Invite** by email and assign a role.
+3. The invitee accepts and gains access at the assigned role.
+4. Adjust or remove a member's role at any time.
+
+## Project vs. organization access
+
+- **Organization roles** govern org-wide concerns (members, billing, SSO).
+- **Project access** scopes what a member can see and do within a specific project.
+
+## Next steps
+
+- [Roles & Access (RBAC)](/docs/aigovernance/rbac) — detailed permission matrix.
+- [Single Sign-On (SSO)](/docs/administration/sso) — provision users from your IdP.
+- [API Keys](/docs/administration/api-keys) — programmatic access.

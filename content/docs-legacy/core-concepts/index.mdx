@@ -1,0 +1,414 @@
+---
+title: "Enterprise AI Usage Tracking & Credit Management | ANTS"
+description: "Improve AI productivity and optimize enterprise AI usage with centralized tracking for AI credits, token consumption, operational costs, and workflow activity."
+---
+
+# Core Concepts
+
+Understanding the fundamental concepts of AgenticAnts will help you make the most of the platform.
+
+## Platform Architecture
+
+AgenticAnts is built around these core principles:
+
+### 1. **LLMOps Framework**
+AgenticAnts implements **LLMOps** (Large Language Model Operations) - the comprehensive discipline for managing LLM operations from development to production.
+
+### 2. **Three Pillars Approach**
+We provide comprehensive LLMOps coverage through three integrated domains:
+- **FinOps**: Cost optimization and financial management
+- **SRE**: Reliability engineering and performance
+- **Security Posture**: Security and compliance
+
+### 3. **Agent-Centric Observability**
+Everything in AgenticAnts is centered around AI agents - autonomous systems that make decisions and take actions.
+
+### 4. **Credit-Based Economics**
+Flexible, usage-based pricing that scales with your needs
+
+### 5. **OpenTelemetry Standard**
+Built on industry standards for maximum compatibility
+
+## Key Concepts
+
+### LLMOps Framework
+
+**LLMOps** encompasses the entire lifecycle of LLM operations:
+
+- **Model Lifecycle Management** - Selection, versioning, deployment, and retirement
+- **Prompt Operations** - Prompt engineering, versioning, and optimization
+- **Performance Optimization** - Latency, throughput, and cost optimization
+- **Model Governance** - Policies, compliance, and risk management
+- **Versioning & Deployment** - CI/CD pipelines and rollback strategies
+
+[Learn more about LLMOPs →](/docs/llmops)
+
+### Agents
+
+An **agent** is an autonomous AI system that:
+- Receives inputs (user queries, events, data)
+- Makes decisions using LLMs and logic
+- Takes actions (API calls, tool usage, responses)
+- Learns and adapts over time
+
+[Learn more about AI agents →](/docs/core-concepts/ai-agents)
+
+### Traces
+
+A **trace** represents a complete execution path of an agent or application:
+
+```
+Trace: Customer Support Request
+├─ Span: Query Classification
+├─ Span: Retrieve Customer Data
+│  └─ Span: Database Query
+├─ Span: LLM Processing
+│  ├─ Span: Token Generation
+│  └─ Span: Response Formatting
+└─ Span: Response Delivery
+```
+
+[Learn more about tracing →](/docs/core-concepts/tracing)
+
+### Spans
+
+A **span** represents a single unit of work within a trace:
+- Function call
+- API request
+- LLM inference
+- Database query
+- Tool execution
+
+### Metrics
+
+**Metrics** are numerical measurements collected over time:
+- Latency (p50, p95, p99)
+- Throughput (requests/second)
+- Error rates
+- Token usage
+- Cost per operation
+
+### Events
+
+**Events** are discrete occurrences in your system:
+- Agent started
+- Error occurred
+- Threshold exceeded
+- User feedback received
+
+## The Three Pillars
+
+###  FinOps - AI Cost Optimization
+
+Control and optimize your AI spending:
+
+**Key Features:**
+- Token usage tracking
+- Cost attribution (per customer, per agent, per operation)
+- Budget management and alerts
+- Contract optimization recommendations
+- ROI analytics
+
+**Use Cases:**
+- "How much does our customer support agent cost per query?"
+- "Which customers are driving the most AI costs?"
+- "What's the ROI of our AI investments?"
+
+[Explore FinOps →](/docs/aigovernance/aicost)
+
+###  SRE - AI Reliability Engineering
+
+Ensure your AI systems are reliable and performant:
+
+**Key Features:**
+- End-to-end tracing
+- Performance monitoring
+- Automated alerting
+- Incident response
+- SLA tracking
+
+**Use Cases:**
+- "Why is our agent slow for certain queries?"
+- "What caused the spike in errors yesterday?"
+- "Are we meeting our SLA targets?"
+
+[Explore SRE →](/docs/aigovernance/airesilient)
+
+###  Security Posture - AI Security Control
+
+Secure your AI operations and maintain compliance:
+
+**Key Features:**
+- PII detection and redaction
+- Security guardrails
+- Compliance reporting
+- Audit trails
+- RBAC and access control
+
+**Use Cases:**
+- "Are we exposing any PII in our agent responses?"
+- "Can we prove GDPR compliance for our AI systems?"
+- "Who accessed sensitive agent data?"
+
+[Explore Security Posture →](/docs/aigovernance)
+
+## Credit System
+
+AgenticAnts uses a **credit-based pricing model** for flexible, usage-based billing.
+
+### How Credits Work
+
+Credits are consumed based on platform usage:
+
+| Operation | Credit Cost |
+|-----------|------------|
+| Trace ingestion (per 1000) | 1 credit |
+| Span ingestion (per 1000) | 0.1 credit |
+| Metric data point (per 1000) | 0.05 credit |
+| Data storage (per GB/month) | 5 credits |
+| API request (per 1000) | 0.5 credit |
+
+### Credit Allocation
+
+Credits can be used flexibly across:
+- Observability (traces, metrics, logs)
+- Agents (monitoring, analytics)
+- Policies (evaluation, enforcement)
+- Projects (multi-project organizations)
+
+[Learn more about credits →](/docs/core-concepts/credits)
+
+## Observability Model
+
+AgenticAnts provides comprehensive observability for AI systems:
+
+### Collection Layer
+```
+Your Application
+    ↓
+AgenticAnts SDK / OpenTelemetry
+    ↓
+Ingestion Pipeline
+    ↓
+Storage & Indexing
+```
+
+### Data Types
+
+1. **Traces**: Complete execution paths
+2. **Metrics**: Time-series measurements
+3. **Logs**: Discrete events and messages
+4. **Metadata**: Context and tags
+
+### Query Layer
+
+```
+Storage & Indexing
+    ↓
+Query Engine
+    ↓
+├─ Dashboard UI
+├─ REST API
+├─ GraphQL API
+└─ Webhooks
+```
+
+[Learn more about observability →](/docs/core-concepts/observability)
+
+## Data Model
+
+### Hierarchy
+
+```
+Organization
+└─ Projects
+   └─ Environments
+      └─ Agents
+         └─ Traces
+            └─ Spans
+               └─ Events
+```
+
+### Relationships
+
+- **Organizations** contain multiple **Projects**
+- **Projects** have multiple **Environments** (prod, staging, dev)
+- **Environments** host multiple **Agents**
+- **Agents** generate **Traces**
+- **Traces** contain **Spans**
+- **Spans** can have **Events**
+
+## Best Practices
+
+### 1. Structured Instrumentation
+
+```typescript
+import { startActiveObservation, updateActiveTrace } from "ants-platform";
+
+// Good: Structured and consistent
+await startActiveObservation("span", async (span) => {
+  span.update({ input: query });
+  updateActiveTrace({
+    name: "customer-support-agent",
+    metadata: {
+      customerId: "123",
+      channel: "web",
+      priority: "high",
+    },
+  });
+  // ...run the agent here...
+}, { name: "customer-support-agent" });
+
+// Avoid: Unstructured or missing context
+await startActiveObservation("span", async (span) => {
+  span.update({ input: query });
+}, { name: "agent" });
+```
+
+### 2. Meaningful Names
+
+```typescript
+// Good: Descriptive and hierarchical
+'customer-support.classify-query'
+'customer-support.retrieve-context'
+'customer-support.generate-response'
+
+// Avoid: Vague or inconsistent
+'function1'
+'process'
+'handler'
+```
+
+### 3. Rich Metadata
+
+Include relevant context:
+
+```typescript
+{
+  metadata: {
+    // Business context
+    customerId: '123',
+    orderId: 'ORD-456',
+    
+    // Technical context
+    modelName: 'gpt-4',
+    temperature: 0.7,
+    
+    // Operational context
+    region: 'us-east-1',
+    version: '1.2.3'
+  }
+}
+```
+
+### 4. Error Handling
+
+Always capture errors:
+
+```typescript
+import { startObservation } from "ants-platform";
+
+const span = startObservation("span", { name: "agent-run" });
+try {
+  const result = await agent.run(input);
+  span.update({ output: result });
+  span.end();
+} catch (error) {
+  span.update({
+    level: "ERROR",
+    statusMessage: error.message,
+    metadata: { stack: error.stack },
+  });
+  span.end();
+  throw error;
+}
+```
+
+## Common Patterns
+
+### Pattern 1: Multi-Agent Systems
+
+```typescript
+import { startActiveObservation, startObservation } from "ants-platform";
+
+await startActiveObservation("span", async (mainSpan) => {
+  // Coordinator agent
+  const coordinatorSpan = startObservation("span", { name: "coordinator-agent" });
+  const plan = await coordinator.plan(query);
+  coordinatorSpan.end();
+
+  // Worker agents (parallel) — each worker opens its own child observation
+  const results = await Promise.all(
+    plan.tasks.map((task) => workerAgent.execute(task))
+  );
+
+  mainSpan.update({ output: results });
+}, { name: "multi-agent-workflow" });
+```
+
+### Pattern 2: RAG Systems
+
+```typescript
+import { startActiveObservation, startObservation } from "ants-platform";
+
+await startActiveObservation("span", async (rootSpan) => {
+  // Retrieval phase
+  const retrievalSpan = startObservation("span", { name: "document-retrieval" });
+  const docs = await vectorDB.search(query);
+  retrievalSpan.update({ metadata: { documents: docs.length } });
+  retrievalSpan.end();
+
+  // Generation phase
+  const generationSpan = startObservation("generation", { name: "llm-generation" });
+  const response = await llm.generate({ query, context: docs });
+  generationSpan.update({
+    output: response.text,
+    usageDetails: { total: response.usage.total },
+  });
+  generationSpan.end();
+
+  rootSpan.update({ output: response.text });
+}, { name: "rag-query-system" });
+```
+
+### Pattern 3: Tool-Using Agents
+
+```typescript
+import { startActiveObservation, startObservation } from "ants-platform";
+
+await startActiveObservation("span", async () => {
+  // Agent decides which tools to use
+  const planSpan = startObservation("span", { name: "plan-tools" });
+  const toolPlan = await agent.plan(query);
+  planSpan.end();
+
+  // Execute tools
+  for (const tool of toolPlan.tools) {
+    const toolSpan = startObservation("span", { name: `tool:${tool.name}` });
+    const result = await executeTool(tool);
+    toolSpan.update({ output: result });
+    toolSpan.end();
+  }
+}, { name: "tool-using-agent" });
+```
+
+## Next Steps
+
+Explore each concept in detail:
+
+import { Cards, Card } from 'nextra/components'
+
+<Cards>
+  <Card title="Understanding AI Agents" href="/docs/core-concepts/ai-agents">
+    Learn about AI agents and their characteristics
+  </Card>
+  
+  <Card title="Three Pillars" href="/docs/core-concepts/three-pillars">
+    Deep dive into FinOps, SRE, and Security Posture
+  </Card>
+  
+  <Card title="Credit System" href="/docs/core-concepts/credits">
+    Understanding credits and pricing
+  </Card>
+</Cards>
+

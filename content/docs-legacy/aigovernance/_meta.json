@@ -1,0 +1,10 @@
+{
+  "index": "Overview",
+  "pii-detection": "PII Detection",
+  "guardrails": "Security Guardrails",
+  "compliance": "Compliance & Auditing",
+  "rbac": "Access Control (RBAC)",
+  "data-privacy": "Data Privacy",
+  "aicost": "AI Cost",
+  "airesilient": "AI Resilient"
+}

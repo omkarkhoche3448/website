@@ -1,0 +1,52 @@
+---
+title: "Audit & Export"
+description: "Produce audit-ready AI compliance reports — export evidence snapshots, framework coverage, and audit trails as PDF or Excel, scoped by date range, framework, and agent, for regulators and internal audit."
+---
+
+# Audit & Export
+
+import { Callout, Steps } from 'nextra/components'
+
+Audit & Export turns your governance program into deliverables an auditor or regulator can read. Generate point-in-time reports of evidence, framework coverage, and the audit trail — scoped to the date range, frameworks, and agents you need.
+
+<Callout type="info">
+  Enterprise feature. Requires the **Owner** or **AI Steward** role. Open it from **AI Governance → Compliance → Audit & Export**.
+</Callout>
+
+## What you can export
+
+- **Evidence snapshot** — the approved evidence for the selected agents at a point in time, across all eight categories.
+- **Framework coverage** — coverage and control status per framework (EU AI Act / NIST AI RMF / ISO 42001).
+- **Audit trail** — the history of governance activity: profiles created, evidence updated, risk levels changed, attestations completed, drift detected and resolved, reports exported.
+
+## Formats
+
+Reports export as **PDF** (for sharing and sign-off) or **Excel** (for analysis and evidence indexing).
+
+## Generating a report
+
+<Steps>
+
+### Scope it
+
+Choose the **date range**, the **frameworks**, and the **agents** to include.
+
+### Pick the report and format
+
+Select the report type (evidence snapshot, framework coverage, or audit trail) and the output format (PDF or Excel).
+
+### Generate and download
+
+Generate the report and download the file. The export itself is recorded in the audit trail, so there's a record of what was produced and when.
+
+</Steps>
+
+<Callout type="info">
+  Because evidence includes **attestations with expiries** and **runtime-derived** fields, reports are point-in-time. Re-export before an audit to capture the current state, and keep prior exports as your historical record.
+</Callout>
+
+## Next steps
+
+- [Framework Coverage](/docs/aigovernance/compliance/framework-coverage) — confirm coverage before exporting.
+- [Drift Alerts](/docs/aigovernance/compliance/drift-alerts) — resolve open drift so it doesn't surprise an auditor.
+- [Compliance overview](/docs/aigovernance/compliance) — the full program.

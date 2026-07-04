@@ -1,0 +1,56 @@
+---
+title: "Sending Data In"
+description: "Get traces into AgenticAnts — instrument your app with the Python, JS/TS, or Java SDK, send OpenTelemetry (OTLP), or use a framework integration like LangChain or CrewAI. Authenticate with project API keys."
+---
+
+# Sending Data In
+
+import { Callout, Cards, Card } from 'nextra/components'
+
+Observability starts with getting your AI activity into the platform. There are three ways to send traces — pick whichever fits your stack. All of them authenticate with your **project API keys** and produce the same [traces and observations](/docs/observability/traces).
+
+<Callout type="info">
+  Create project API keys under **Settings → API Keys** (see [API Keys](/docs/administration/api-keys)), then configure your SDK or exporter with them.
+</Callout>
+
+## 1. SDKs
+
+The native SDKs give you the richest instrumentation — manual tracing, decorators, and auto-instrumentation of popular LLM clients.
+
+<Cards>
+  <Card title="Python SDK" href="/docs/integrations/python-sdk" />
+  <Card title="JS / TS SDK" href="/docs/integrations/js-sdk" />
+  <Card title="Java SDK" href="/docs/integrations/java-sdk" />
+</Cards>
+
+## 2. OpenTelemetry (OTLP)
+
+If you already emit OpenTelemetry, point your OTLP exporter at the platform's OTLP endpoint and your spans become traces — including GenAI semantic conventions, agent frameworks, and coding agents.
+
+<Cards>
+  <Card title="Coding Agent Telemetry (OTel)" href="/docs/integrations/coding-agent-telemetry" />
+</Cards>
+
+## 3. Framework integrations
+
+Drop-in integrations instrument popular frameworks with a few lines:
+
+<Cards>
+  <Card title="LangChain & LangGraph" href="/docs/integrations/langchain" />
+  <Card title="CrewAI" href="/docs/integrations/crewai" />
+</Cards>
+
+## What to send
+
+To get the most out of observability, include:
+
+- **`sessionId`** — to group traces into [sessions](/docs/observability/sessions).
+- **`userId`** — to enable [per-user analytics](/docs/observability/users).
+- **`tags`, `metadata`, and `environment`** — to filter and slice traces.
+- **Model, token, and cost details** on generations — for accurate [FinOps](/docs/finops). Costs are computed from your [model definitions](/docs/finops/models-pricing).
+
+## Next steps
+
+- [Traces & Observations](/docs/observability/traces) — explore what you sent.
+- [Integrations](/docs/integrations) — the full list of SDKs and connectors.
+- [API Reference](/docs/api-reference) — the ingestion endpoint and REST API.

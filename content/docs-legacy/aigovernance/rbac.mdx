@@ -1,0 +1,32 @@
+# AI Governance - Access Control (RBAC)
+
+Role-based access control for fine-grained permissions management. AI Governance ensures proper authorization and access policies for your AI/LLM operations.
+
+## Creating Roles
+
+```python
+ants.secops.create_role({
+    'name': 'data-scientist',
+    'permissions': [
+        'traces.read',
+        'metrics.read',
+        'dashboards.read'
+    ],
+    'resources': ['project-123']
+})
+```
+
+## Permission Levels
+
+| Role | Permissions | Use Case |
+|------|------------|----------|
+| Viewer | Read only | Monitoring |
+| Developer | Read + Write | Development |
+| Admin | Full access | Administration |
+
+## Next Steps
+
+- [Compliance](/docs/aigovernance/compliance)
+- [Data Privacy](/docs/aigovernance/data-privacy)
+
+

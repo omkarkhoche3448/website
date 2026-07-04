@@ -1,0 +1,72 @@
+---
+title: "Shadow AI — Discover & Govern AI Tool Usage"
+description: "Discover and govern unsanctioned AI tool usage across your organization — browser and desktop agents, coding-agent telemetry, identity enrichment via Okta / Entra ID, and usage visibility by team, app, and risk."
+---
+
+# Shadow AI
+
+import { Callout, Cards, Card, Steps } from 'nextra/components'
+
+**Shadow AI** gives you visibility into the AI tools your workforce actually uses — sanctioned or not — across browsers, desktops, and the terminal, so you can govern AI usage instead of guessing at it.
+
+## What it does
+
+- **Discover usage** of AI tools (ChatGPT, Claude, Microsoft Copilot, Gemini, GitHub Copilot, Cursor, and many more) via the browser extension, desktop agent, and coding-agent telemetry.
+- **Attribute activity to people** — see who is using which tools, how often, and through which surface (web, desktop app, CLI).
+- **Enrich identities** from your directory (Okta / Microsoft Entra ID) so usage can be sliced by **department, job title, and manager**.
+- **Govern** — sanction, tolerate, or forbid tools, classify them by risk, and review what your workforce is adopting.
+
+<Callout type="info">
+  **Privacy by default.** Shadow&nbsp;AI captures **usage metadata only** — apps, sessions, counts, models, file metadata, and device health. **Prompt and response content is never read or stored.** See [Data & Privacy](/docs/shadow-ai/privacy).
+</Callout>
+
+## How it works
+
+Shadow AI collects signals from lightweight clients you deploy to your fleet, plus optional telemetry from coding agents. Everything is attributed to a user and device, classified against an AI-tool registry, and surfaced in the dashboard.
+
+```mermaid
+graph TD
+    A["Browser ext<br/>Chrome / Edge / FF"] --> M
+    B["Desktop agent<br/>macOS / Windows"] --> M
+    C["Coding-agent OTel<br/>Claude Code, Codex"] --> M
+    M["Usage metadata only<br/>no prompt or response content"] --> I["AgenticAnts ingest"]
+    I --> R["Registry + sanction policy"]
+    I --> D["Shadow AI dashboard<br/>users · apps · devices · files"]
+```
+
+## Get started
+
+<Steps>
+
+### Deploy clients
+
+Roll out the browser extension and/or desktop agent to your fleet, and optionally wire up coding-agent telemetry. See [Quickstart](/docs/shadow-ai/quickstart) and [Deploying Agents & Extensions](/docs/shadow-ai/deployment).
+
+### Enrich identities (optional)
+
+Connect Okta or Entra ID so usage can be sliced by department, title, and manager. See [Directory Integration](/docs/shadow-ai/directory-integration).
+
+### Review & govern
+
+Read the dashboard, then sanction, tolerate, or forbid tools by policy. See [Understanding the Dashboard](/docs/shadow-ai/dashboard) and [AI Tools, Registry & Policy](/docs/shadow-ai/registry-and-policy).
+
+</Steps>
+
+## In this section
+
+<Cards>
+  <Card title="Quickstart" href="/docs/shadow-ai/quickstart" />
+  <Card title="Deploying Agents & Extensions" href="/docs/shadow-ai/deployment" />
+  <Card title="Directory Integration" href="/docs/shadow-ai/directory-integration" />
+  <Card title="Understanding the Dashboard" href="/docs/shadow-ai/dashboard" />
+  <Card title="AI Tools, Registry & Policy" href="/docs/shadow-ai/registry-and-policy" />
+  <Card title="Data & Privacy" href="/docs/shadow-ai/privacy" />
+  <Card title="Troubleshooting" href="/docs/shadow-ai/troubleshooting" />
+</Cards>
+
+## Related
+
+- [Coding Agent Telemetry (OTel Collector)](/docs/integrations/coding-agent-telemetry)
+- [AI Governance overview](/docs/aigovernance)
+- [Access Control (RBAC)](/docs/aigovernance/rbac)
+- [Compliance & Auditing](/docs/aigovernance/compliance)

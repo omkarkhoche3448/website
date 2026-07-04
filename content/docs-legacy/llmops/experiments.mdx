@@ -1,0 +1,55 @@
+---
+title: "Experiments"
+description: "Benchmark prompts and models against a dataset in AgenticAnts — run a prompt + model configuration over every dataset item, score the results automatically, and compare runs side by side on quality, cost, and latency."
+---
+
+# Experiments
+
+import { Callout, Steps } from 'nextra/components'
+
+An **experiment** runs a prompt + model configuration against every item in a [dataset](/docs/llmops/datasets), records the outputs, and scores them — so you can compare prompt versions or models on consistent inputs *before* you ship.
+
+<Callout type="info">
+  Experiments run against a dataset. Create or pick a [dataset](/docs/llmops/datasets) first, then start a run from it.
+</Callout>
+
+## Concepts
+
+| Concept | Meaning |
+|---------|---------|
+| **Experiment / run** | One execution of a (prompt + model) over a dataset, producing a result per item. |
+| **Baseline vs. comparison** | The model/config you're testing, optionally against alternatives to compare. |
+| **Run item** | The result for a single dataset item — output, latency, cost, and scores. |
+| **Variables** | Dataset items must supply the variables your prompt requires; the platform validates this before running. |
+
+## Running an experiment
+
+<Steps>
+
+### Pick a dataset
+
+Open the [dataset](/docs/llmops/datasets) you want to benchmark against. Each item provides the inputs (and optionally expected outputs).
+
+### Choose prompt and model
+
+Select the [prompt](/docs/llmops/prompts) version and the model + parameters to test. The platform checks that dataset items provide every variable the prompt needs.
+
+### Run
+
+The platform executes the configuration over every item, capturing output, latency, and cost, and runs your [evaluators](/docs/llmops/evaluations) to score each result.
+
+### Compare
+
+View runs side by side — aggregate scores, cost, and latency — and drill into item-level results (each links back to its [trace](/docs/observability/traces) for debugging).
+
+</Steps>
+
+<Callout type="info">
+  Pair experiments with [LLM-as-a-Judge](/docs/llmops/evaluations) evaluators so every run is scored automatically, giving you an objective quality comparison alongside cost and latency.
+</Callout>
+
+## Next steps
+
+- [Datasets](/docs/llmops/datasets) — build the test set experiments run against.
+- [LLM-as-a-Judge](/docs/llmops/evaluations) — score experiment outputs.
+- [Prompt Management](/docs/llmops/prompts) — version the prompts you're comparing.

@@ -1,0 +1,41 @@
+---
+title: "PostHog Integration"
+description: "Send your AI metrics from AgenticAnts to PostHog — connect your PostHog project with its hostname and project API key to blend LLM cost, usage, and quality with the rest of your product analytics."
+---
+
+# PostHog Integration
+
+import { Callout, Steps } from 'nextra/components'
+
+Connect **PostHog** to bring your AI metrics into the same place as the rest of your product analytics. Once connected, the platform forwards usage and metrics to your PostHog project so you can build dashboards that blend LLM cost, volume, and quality with product behavior.
+
+<Callout type="info">
+  Connect it from your project settings under integrations. You'll need your PostHog **hostname** and **Project API key**.
+</Callout>
+
+## Connecting
+
+<Steps>
+
+### Get your PostHog details
+
+In PostHog, find your instance **hostname** (e.g. `https://us.posthog.com` or your self-hosted URL) and your **Project API key** — it starts with `phc_` and is in your PostHog project settings.
+
+### Add the integration
+
+In AgenticAnts, open the PostHog integration settings and enter the hostname and project API key.
+
+### Analyze in PostHog
+
+With the integration active, your AI metrics flow to PostHog, where you can chart them alongside your product analytics.
+
+</Steps>
+
+<Callout type="info">
+  The **Project API key** (`phc_...`) is the correct key for this integration — not a personal API key.
+</Callout>
+
+## Next steps
+
+- [FinOps](/docs/finops) — cost and usage metrics within AgenticAnts.
+- [Custom Dashboards](/docs/dashboards-automation/custom-dashboards) — build views without leaving the platform.

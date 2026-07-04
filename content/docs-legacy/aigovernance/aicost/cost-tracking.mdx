@@ -1,0 +1,68 @@
+---
+title: "LLM Cost Tracking & AI Spend Monitoring | ANTS Platform"
+description: "Track LLM token costs, AI API spend, AI productivity, and per-agent usage in real time with ANTS. Monitor OpenAI, Anthropic, Gemini, and open-source model costs by team, project, or workflow and optimize AI infrastructure spend with actionable insights."
+---
+
+# Cost Tracking
+
+Track and monitor all AI costs in real-time with comprehensive cost tracking capabilities.
+
+## Real-Time Cost Monitoring
+
+View your AI spending as it happens with real-time dashboards and analytics.
+
+```typescript
+// Get current costs
+const costs = await ants.finops.getCurrentCosts()
+
+console.log(`Today: $${costs.today}`)
+console.log(`This month: $${costs.month}`)
+console.log(`Hourly rate: $${costs.hourlyRate}/hour`)
+```
+
+## Cost Attribution
+
+Attribute costs to specific customers, teams, or projects:
+
+```python
+# Cost by customer
+customer_costs = ants.finops.get_costs(
+    group_by='customer_id',
+    period='last_30_days'
+)
+
+for customer in customer_costs:
+    print(f"{customer.name}: ${customer.cost}")
+    print(f"  Queries: {customer.query_count}")
+    print(f"  Avg cost/query: ${customer.avg_cost}")
+```
+
+## Cost Breakdown
+
+Understand where your money goes:
+
+| Cost Category | Description | Typical % |
+|--------------|-------------|-----------|
+| LLM API Calls | GPT-4, Claude, etc. | 70-80% |
+| Embeddings | Vector embeddings | 10-15% |
+| Storage | Vector databases | 5-10% |
+| Infrastructure | Compute, networking | 5-10% |
+
+## Cost Trends
+
+Track spending over time:
+
+```typescript
+const trends = await ants.finops.getTrends({
+  period: 'last_90_days',
+  granularity: 'daily'
+})
+```
+
+## Next Steps
+
+- [Token Monitoring](/docs/aigovernance/aicost/token-monitoring) - Track token usage
+- [Budget Management](/docs/aigovernance/aicost/budgets) - Set spending limits
+- [ROI Analytics](/docs/aigovernance/aicost/roi-analytics) - Measure business impact
+
+

@@ -1,0 +1,52 @@
+---
+title: "Data Exports"
+description: "Export AgenticAnts trace and observation data to your own cloud storage — scheduled batch exports to Amazon S3, Google Cloud Storage, or Azure Blob Storage in Parquet, JSON, or NDJSON, for warehousing and analytics."
+---
+
+# Data Exports
+
+import { Callout, Steps } from 'nextra/components'
+
+Data Exports push your trace and observation data to your own **cloud storage** on a schedule, so you can warehouse it, run your own analytics, or feed downstream pipelines.
+
+<Callout type="info">
+  Configure exports in project settings. You'll provide a storage destination and credentials; data is written there on the schedule you set.
+</Callout>
+
+## Destinations
+
+- **Amazon S3**
+- **Google Cloud Storage (GCS)**
+- **Azure Blob Storage**
+
+## Formats
+
+- **Parquet** — columnar, ideal for warehousing/analytics
+- **JSON** / **NDJSON** — row-oriented, easy to process line by line
+
+## Configuring an export
+
+<Steps>
+
+### Set the destination
+
+Choose S3 / GCS / Azure and enter the bucket/container, path prefix, region/endpoint, and credentials (encrypted at rest).
+
+### Choose format and schedule
+
+Pick the file format and how often the export runs (e.g. hourly or daily), plus the write mode.
+
+### Test and enable
+
+Test the connection, then enable. You can trigger an export on demand and review export history.
+
+</Steps>
+
+<Callout type="warning">
+  Exports contain your raw trace data, which may include sensitive content. Restrict the destination bucket, use least-privilege credentials, and align retention with your [Data Privacy](/docs/aigovernance/data-privacy) policy.
+</Callout>
+
+## Next steps
+
+- [API Reference](/docs/api-reference) — pull data programmatically instead.
+- [Data Privacy](/docs/aigovernance/data-privacy) — handling exported data responsibly.

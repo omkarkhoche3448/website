@@ -1,0 +1,67 @@
+---
+title: "AI Optimizer"
+description: "Cut AI cost without losing quality. The AgenticAnts AI Optimizer compares your current model against cheaper or faster alternatives using LLM-as-a-Judge, then recommends a switch with projected savings — only when quality holds."
+---
+
+# AI Optimizer
+
+import { Callout, Steps } from 'nextra/components'
+
+The **AI Optimizer** answers the hardest FinOps question with data: *can we move this agent to a cheaper (or faster) model without hurting quality?* It runs your current model against alternatives, scores them with [LLM-as-a-Judge](/docs/llmops/evaluations), and recommends a swap only when quality holds — with the projected savings.
+
+<Callout type="info">
+  Open it from **FinOps → AI Optimizer**. Creating optimizer jobs requires the **Owner** or **AI Steward** role; AI Developers have read-only access.
+</Callout>
+
+## How it works
+
+```text
+pick agent ──► baseline model + comparison models ──► evaluator (LLM-as-a-Judge)
+        └──► run ──► per-model quality + cost + latency ──► recommendation
+```
+
+The optimizer takes a real agent, runs the baseline and the alternatives, grades their outputs for quality, and compares cost and latency. A model is only recommended if it keeps quality acceptable.
+
+## Creating an optimizer job
+
+<Steps>
+
+### Select an agent
+
+Choose the agent (LLM-using workflow) you want to optimize — its real traffic defines the comparison.
+
+### Choose models
+
+Pick your **baseline** (the current model) and one or more **comparison models** (cheaper or faster candidates).
+
+### Configure the evaluator
+
+Choose the [LLM-as-a-Judge](/docs/llmops/evaluations) evaluator that scores output quality, plus execution settings.
+
+### Run and review
+
+The optimizer evaluates each model and produces recommendations as results complete.
+
+</Steps>
+
+## Reading recommendations
+
+Each recommendation is one of:
+
+| Outcome | Meaning |
+|---------|---------|
+| **Cost-optimized** | A cheaper model maintains acceptable quality — switch to save. |
+| **Latency-optimized** | A faster model maintains acceptable quality — switch to speed up. |
+| **Already optimal** | No cheaper/faster alternative passed the quality bar. |
+
+Recommendations show **projected savings** (per period and annualized) based on the agent's actual volume. The optimizer also has **Analytics** (savings trends, recommendation distribution) and **Execution History** tabs.
+
+<Callout type="info">
+  The optimizer never recommends a downgrade that fails the quality bar — savings are always quality-gated by the evaluator you chose.
+</Callout>
+
+## Next steps
+
+- [LLM-as-a-Judge](/docs/llmops/evaluations) — the quality gate behind recommendations.
+- [Models & Pricing](/docs/finops/models-pricing) — make sure candidate models are priced for accurate savings.
+- [Cost & Performance Metrics](/docs/finops/performance-metrics) — find agents worth optimizing.

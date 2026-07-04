@@ -1,0 +1,30 @@
+# AI Governance - Security Guardrails
+
+Prevent harmful outputs and policy violations with automated security guardrails. AI Governance ensures model usage controls and policy enforcement across your AI operations.
+
+## Configure Guardrails
+
+```python
+ants.secops.create_guardrail({
+    'name': 'content-policy',
+    'rules': [
+        {'type': 'no_pii', 'action': 'redact'},
+        {'type': 'no_toxic_content', 'action': 'block'},
+        {'type': 'no_financial_advice', 'action': 'warn'}
+    ]
+})
+```
+
+## Guardrail Types
+
+- PII protection
+- Toxic content filtering
+- Prompt injection prevention
+- Output validation
+
+## Next Steps
+
+- [PII Detection](/docs/aigovernance/pii-detection)
+- [Compliance](/docs/aigovernance/compliance)
+
+

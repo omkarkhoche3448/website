@@ -1,0 +1,94 @@
+---
+title: "Shadow AI Quickstart"
+description: "Get Shadow AI running in under 30 minutes — grab your project keys, deploy the browser extension and desktop agent, optionally add coding-agent telemetry, and confirm devices are reporting in."
+---
+
+# Quickstart
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+This guide gets a first Shadow&nbsp;AI signal flowing — a pilot on a handful of devices — in under 30 minutes. For fleet-wide rollout (MDM, force-install policies, key rotation), see [Deploying Agents & Extensions](/docs/shadow-ai/deployment).
+
+## Before you start
+
+- You're an **Organization Owner** or **AI Steward** (required to manage Shadow&nbsp;AI deployment and keys).
+- You have a project in AgenticAnts.
+- Pick one or two pilot devices you can install on directly.
+
+<Callout type="info">
+  Shadow&nbsp;AI is an enterprise feature. If you don't see it in the left nav, contact your account team to enable it for your organization.
+</Callout>
+
+## Steps
+
+<Steps>
+
+### Get your project keys
+
+In AgenticAnts, go to **Shadow AI → Settings → Deployment & Keys** and click **Reveal** to generate (or show) your project's **public key** (`pk-…`) and **secret key** (`sk-…`).
+
+These keys are how clients authenticate to your project. Copy them somewhere safe — the secret is shown in full only once.
+
+<Callout type="info">
+  There is **one key pair per project**, used by every client regardless of platform (macOS, Windows, browser, coding-agent telemetry).
+</Callout>
+
+### Deploy a client
+
+Pick the surface you want to pilot. You can deploy more later — they all attribute to the same users and devices.
+
+<Tabs items={['Browser extension', 'Desktop agent', 'Coding-agent telemetry']}>
+
+<Tabs.Tab>
+
+The browser extension discovers **web AI tools** (ChatGPT, Claude.ai, Gemini, Microsoft Copilot, and more).
+
+1. Go to **Shadow AI → Settings → Deployment & Keys → Browser extensions**.
+2. Pick your browser (**Chrome**, **Edge**, or **Firefox**) and follow the **Self-Serve** install (store link or signed package).
+3. After installing, the extension reads your project keys and enrolls. The toolbar icon turns **green** when it's connected.
+
+Full instructions, including MDM force-install: [Deploying Agents & Extensions → Browser extensions](/docs/shadow-ai/deployment#browser-extensions).
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+The desktop agent discovers **desktop AI apps** (Cursor, VS Code, Claude Desktop), **CLI tools**, and **network activity** to AI services.
+
+1. Go to **Shadow AI → Settings → Deployment & Keys → Desktop agent**.
+2. Download the installer for your platform (**macOS** `.pkg` or **Windows** `.msi`) and run it.
+3. On **macOS**, grant the agent the requested permissions in **System Settings** (Accessibility, Full Disk Access) and approve its system extensions.
+
+Full instructions, including the enrollment script and MDM: [Deploying Agents & Extensions → Desktop agent](/docs/shadow-ai/deployment#desktop-agent).
+
+</Tabs.Tab>
+
+<Tabs.Tab>
+
+Coding agents (**Claude Code**, **OpenAI Codex CLI**, **GitHub Copilot**) can emit OpenTelemetry that Shadow&nbsp;AI ingests directly — no agent install needed.
+
+Set the OTel environment variables / config for each tool using your project keys. See the dedicated guide: [Coding Agent Telemetry (OTel Collector)](/docs/integrations/coding-agent-telemetry).
+
+</Tabs.Tab>
+
+</Tabs>
+
+### Generate some activity
+
+On the pilot device, use an AI tool — open ChatGPT or Claude.ai in the browser, run a prompt in Cursor or Claude Code, etc.
+
+### Confirm it's reporting
+
+Open **Shadow AI** in AgenticAnts:
+
+- **Devices** — your pilot device should appear with a **Healthy** status and a recent check-in.
+- **Overview** / **Apps** / **Users** — within a minute or two, the AI tools you used should show up with interaction counts.
+
+</Steps>
+
+## Next steps
+
+- **Roll out to the fleet** — [Deploying Agents & Extensions](/docs/shadow-ai/deployment) (MDM, force-install, key rotation).
+- **Enrich identities** — [Directory Integration](/docs/shadow-ai/directory-integration) to slice usage by department and manager.
+- **Set policy** — [AI Tools, Registry & Policy](/docs/shadow-ai/registry-and-policy) to sanction or forbid tools.
+- **Read the data** — [Understanding the Dashboard](/docs/shadow-ai/dashboard).
